@@ -15,6 +15,26 @@ The project is not a medical diagnostic or treatment system.
 - Held-out evaluation using segmentation and volumetric metrics.
 - Streamlit visualization, measurement, and export workflow.
 
+## Stage A results (2026-11-20)
+
+Six duplicate-label cases were excluded, leaving 478 patients split into 334
+training, 72 validation, and 72 held-out test patients. Both augmented models
+were trained for 50 epochs on the same frozen split. Thresholds and model
+selection used validation patients only; each model was evaluated once on the
+test patients.
+
+| Model | Best validation loss (epoch) | Validation threshold | Validation Dice | Test Dice | Test IoU | Test sensitivity | Mean test volume error (mL) | Test volume R² |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Multimodal (T1, T1ce, T2, FLAIR) | 0.64624 (42) | 0.65 | 0.87488 | 0.83988 | 0.73530 | 0.82409 | 11.45096 | 0.92411 |
+| FLAIR-only | 0.68018 (43) | 0.80 | 0.83272 | 0.78764 | 0.66807 | 0.78042 | 13.57767 | 0.88967 |
+
+The multimodal model was selected using its higher validation Dice; test
+metrics are reported for comparison and were not used to select the model.
+`Volume R²` measures cohort-level agreement of predicted versus reference
+volumes, not segmentation overlap. Dice and IoU remain the primary
+segmentation metrics. These results are research-prototype findings and do
+not establish clinical performance.
+
 ## Project structure
 
 ```text
@@ -128,12 +148,12 @@ python tune_threshold.py `
     --checkpoint artifacts/checkpoints/task_a_multimodal_augmented_deduplicated.pt `
     --config configs/task_a_multimodal.yaml `
     --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
-    --output reports/task_a_multimodal_thresholds.json
+    --output reports/task_a_multimodal_augmented_thresholds.json
 python tune_threshold.py `
     --checkpoint artifacts/checkpoints/task_a_flair_augmented_deduplicated.pt `
     --config configs/task_a_flair.yaml `
     --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
-    --output reports/task_a_flair_thresholds.json
+    --output reports/task_a_flair_augmented_thresholds.json
 ```
 
 Choose the comparison model from validation results before looking at test
@@ -141,20 +161,20 @@ metrics. Evaluate each final model once on the held-out test patients, using
 its validation-selected threshold:
 
 ```powershell
-$multimodalThreshold = (Get-Content reports/task_a_multimodal_thresholds.json | ConvertFrom-Json).selected_threshold
-$flairThreshold = (Get-Content reports/task_a_flair_thresholds.json | ConvertFrom-Json).selected_threshold
+$multimodalThreshold = (Get-Content reports/task_a_multimodal_augmented_thresholds.json | ConvertFrom-Json).selected_threshold
+$flairThreshold = (Get-Content reports/task_a_flair_augmented_thresholds.json | ConvertFrom-Json).selected_threshold
 python evaluate.py `
     --checkpoint artifacts/checkpoints/task_a_multimodal_augmented_deduplicated.pt `
     --config configs/task_a_multimodal.yaml `
     --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
     --threshold $multimodalThreshold `
-    --output reports/task_a_multimodal_test.json
+    --output reports/task_a_multimodal_augmented_test.json
 python evaluate.py `
     --checkpoint artifacts/checkpoints/task_a_flair_augmented_deduplicated.pt `
     --config configs/task_a_flair.yaml `
     --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
     --threshold $flairThreshold `
-    --output reports/task_a_flair_test.json
+    --output reports/task_a_flair_augmented_test.json
 ```
 
 Predictions are resized to each scan's native in-plane grid before 3D
