@@ -29,7 +29,7 @@ training:
   num_workers: 2
 
 evaluation:
-  threshold: 0.5
+  threshold: 0.65
   metrics:
     - dice
     - iou
