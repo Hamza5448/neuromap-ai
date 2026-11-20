@@ -282,7 +282,7 @@ def main() -> None:
         reference_mask[:, :, slice_index] if reference_mask is not None else None,
     )
     left, right = st.columns(2)
-    left.image(base, caption=f"{modality_names[modality_index]} MRI", use_container_width=True)
+    left.image(base, caption=f"{modality_names[modality_index]} MRI", width="stretch")
     right.image(
         overlay,
         caption=(
@@ -290,7 +290,7 @@ def main() -> None:
             if reference_mask is not None
             else "Prediction overlay: red=predicted tumor"
         ),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.download_button(
