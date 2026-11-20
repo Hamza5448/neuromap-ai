@@ -159,7 +159,12 @@ python evaluate.py `
 
 Predictions are resized to each scan's native in-plane grid before 3D
 segmentation metrics and absolute volume error in mL are calculated. The
-reports include per-patient results and macro averages.
+reports include per-patient results and macro averages. They also report
+`volume_r2`, the coefficient of determination between predicted and reference
+tumor volumes across test patients. This is a secondary volume-agreement
+statistic, not a standard segmentation-quality metric; Dice and IoU remain the
+primary overlap metrics. `volume_r2` is undefined when all reference volumes
+are identical.
 
 Run the app after the multimodal checkpoint is present:
 

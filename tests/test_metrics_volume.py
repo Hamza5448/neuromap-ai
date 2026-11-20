@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.neuromap.metrics import dice_score, iou_score, sensitivity_score
+from src.neuromap.metrics import dice_score, iou_score, r2_score, sensitivity_score
 from src.neuromap.preprocessing import normalize_modalities, prepare_mask
 from src.neuromap.volume import mask_volume_ml
 
@@ -18,6 +18,22 @@ def test_empty_masks_are_perfect():
     empty = np.zeros((2, 2))
     assert dice_score(empty, empty) == 1.0
     assert iou_score(empty, empty) == 1.0
+
+
+def test_r2_score_for_continuous_volume_values():
+    assert r2_score(np.array([1.0, 2.0, 3.0]), np.array([1.0, 2.0, 3.0])) == 1.0
+    assert r2_score(np.array([3.0, 2.0, 1.0]), np.array([1.0, 2.0, 3.0])) == -3.0
+
+
+def test_r2_score_is_undefined_for_constant_reference_values():
+    assert r2_score(np.array([1.0, 1.0]), np.array([2.0, 2.0])) is None
+
+
+def test_r2_score_requires_paired_vectors():
+    with pytest.raises(ValueError):
+        r2_score(np.array([1.0]), np.array([1.0]))
+    with pytest.raises(ValueError):
+        r2_score(np.array([1.0, 2.0]), np.array([1.0]))
 
 
 def test_volume_uses_spacing():

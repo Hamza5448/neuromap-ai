@@ -30,3 +30,20 @@ def sensitivity_score(prediction: np.ndarray, target: np.ndarray, epsilon: float
     true_positive = np.logical_and(predicted, expected).sum()
     actual_positive = expected.sum()
     return 1.0 if actual_positive == 0 and true_positive == 0 else float(true_positive / (actual_positive + epsilon))
+
+
+def r2_score(prediction: np.ndarray, target: np.ndarray) -> float | None:
+    """Calculate R-squared for paired continuous values; return None for constant targets."""
+    predicted = np.asarray(prediction, dtype=np.float64)
+    expected = np.asarray(target, dtype=np.float64)
+    if predicted.shape != expected.shape:
+        raise ValueError("Prediction and target must have the same shape.")
+    if predicted.ndim != 1 or predicted.size < 2:
+        raise ValueError("R-squared requires at least two paired values.")
+    if not np.isfinite(predicted).all() or not np.isfinite(expected).all():
+        raise ValueError("R-squared values must be finite.")
+    total_sum_squares = np.square(expected - expected.mean()).sum()
+    if total_sum_squares == 0:
+        return None
+    residual_sum_squares = np.square(expected - predicted).sum()
+    return float(1 - residual_sum_squares / total_sum_squares)
