@@ -23,12 +23,15 @@ NeuroMap/
 ├── train.py                       # Training entry point
 ├── prepare_data.py                # Split and dataset audit entry point
 ├── evaluate.py                    # Evaluation entry point
+├── tune_threshold.py              # Validation-only threshold selection
 ├── requirements.txt               # Python dependencies
 ├── PROJECT_BRIEF.md               # Partner-facing project definition
 ├── configs/
-│   └── baseline.yaml              # Reproducible baseline configuration
+│   ├── task_a_multimodal.yaml     # Four-modality experiment
+│   └── task_a_flair.yaml          # FLAIR-only comparison
 ├── src/
 │   └── neuromap/
+│       ├── application.py
 │       ├── data_loader.py
 │       ├── preprocessing.py
 │       ├── model.py
@@ -77,25 +80,96 @@ environment are confirmed.
 The dataset must be downloaded from an official source and stored locally or
 in approved cloud storage. It must not be committed to GitHub.
 
-## Planned execution order
+## Reproducible Stage A workflow
 
-1. Verify the environment and dataset access.
-2. Audit modalities, labels, geometry, and metadata.
-3. Create and freeze the patient-level split manifest.
-4. Implement preprocessing and a small overfitting test.
-5. Implement and train the baseline U-Net.
-6. Evaluate on held-out patients.
-7. Integrate inference into Streamlit.
-8. Test, document, and prepare the demonstration.
-
-Create the split manifest before training:
+Create a Python environment and install the project dependencies:
 
 ```powershell
-python prepare_data.py --data-root data/raw/Task01_BrainTumour
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The manifest is written to `artifacts/splits/` and is reused by `train.py` so
-future runs cannot silently change patient membership.
+Extract the MSD Task01_BrainTumour dataset locally, then create and freeze a
+deduplicated patient-level manifest. Six cases with identical binary labels
+were excluded before the 334/72/72 train/validation/test split:
+
+```powershell
+python prepare_data.py `
+    --data-root data/raw/Task01_BrainTumour `
+    --config configs/task_a_multimodal.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --deduplicate-identical-labels
+```
+
+Train both augmented models against that same manifest:
+
+```powershell
+python train.py `
+    --data-root data/raw/Task01_BrainTumour `
+    --config configs/task_a_multimodal.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --output artifacts/checkpoints/task_a_multimodal_augmented_deduplicated.pt
+python train.py `
+    --data-root data/raw/Task01_BrainTumour `
+    --config configs/task_a_flair.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --output artifacts/checkpoints/task_a_flair_augmented_deduplicated.pt
+```
+
+Each epoch shuffles slices within patients and applies paired random in-plane
+flips to training images and masks; validation remains unaugmented. Checkpoints
+and per-epoch loss histories are local outputs and are not committed.
+
+Select one threshold per model using validation patients only:
+
+```powershell
+python tune_threshold.py `
+    --checkpoint artifacts/checkpoints/task_a_multimodal_augmented_deduplicated.pt `
+    --config configs/task_a_multimodal.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --output reports/task_a_multimodal_thresholds.json
+python tune_threshold.py `
+    --checkpoint artifacts/checkpoints/task_a_flair_augmented_deduplicated.pt `
+    --config configs/task_a_flair.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --output reports/task_a_flair_thresholds.json
+```
+
+Choose the comparison model from validation results before looking at test
+metrics. Evaluate each final model once on the held-out test patients, using
+its validation-selected threshold:
+
+```powershell
+$multimodalThreshold = (Get-Content reports/task_a_multimodal_thresholds.json | ConvertFrom-Json).selected_threshold
+$flairThreshold = (Get-Content reports/task_a_flair_thresholds.json | ConvertFrom-Json).selected_threshold
+python evaluate.py `
+    --checkpoint artifacts/checkpoints/task_a_multimodal_augmented_deduplicated.pt `
+    --config configs/task_a_multimodal.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --threshold $multimodalThreshold `
+    --output reports/task_a_multimodal_test.json
+python evaluate.py `
+    --checkpoint artifacts/checkpoints/task_a_flair_augmented_deduplicated.pt `
+    --config configs/task_a_flair.yaml `
+    --manifest artifacts/splits/task01_brain_tumour_deduplicated.json `
+    --threshold $flairThreshold `
+    --output reports/task_a_flair_test.json
+```
+
+Predictions are resized to each scan's native in-plane grid before 3D
+segmentation metrics and absolute volume error in mL are calculated. The
+reports include per-patient results and macro averages.
+
+Run the app after the multimodal checkpoint is present:
+
+```powershell
+$env:NEUROMAP_CHECKPOINT = "artifacts/checkpoints/task_a_multimodal_augmented_deduplicated.pt"
+$env:NEUROMAP_CONFIG = "configs/task_a_multimodal.yaml"
+.\.venv\Scripts\streamlit.exe run app.py
+```
+
+Run the focused automated tests with `.\.venv\Scripts\python.exe -m pytest -q`.
 
 ## GPU training in Google Colab
 
