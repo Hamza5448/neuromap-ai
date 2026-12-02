@@ -374,21 +374,35 @@ The earlier October 25 project-finalization deadline has passed. If project
 registration is incomplete, this should be confirmed with the instructor
 before implementation begins.
 
-## 16. Decisions Required Before Coding
+## 16. Decisions and Current Release Status
 
-The partners and project team should confirm:
+The original pre-implementation questions have been resolved by the work
+completed to date:
 
-1. Whether the Stage A scope and binary segmentation target are approved.
-2. Dataset access, licensing, storage, and download responsibilities.
-3. Available GPU or cloud-computing resources.
-4. The minimum evaluation metrics and reporting format.
-5. Whether the FLAIR-only comparison is required or optional.
-6. The deployment target and expected demonstration environment.
-7. Whether the optional longitudinal extension is excluded from the deadline.
-8. Ownership of the code, reports, model artifacts, and presentation materials.
+| Decision | Current status |
+|---|---|
+| Stage A target | Binary whole-tumor segmentation; implemented and evaluated. |
+| Dataset and split | MSD Task01_BrainTumour; six duplicate-label cases removed; final 334/72/72 patient split. |
+| Compute | Local CUDA GPU used for the completed experiments. |
+| Evaluation | Dice, IoU, sensitivity, and absolute volume error reported; patient-wise precision was derived from stored test metrics. |
+| FLAIR-only comparison | Completed alongside multimodal 2D and patch-based 3D experiments. |
+| Demonstration target | Streamlit Community Cloud URL selected; on December 2 the app loaded after a wake-up delay but warned that validation comparison/threshold reports were unavailable and showed the baseline checkpoint. A public validation upload did not expose a path to continue to inference. |
+| Longitudinal extension | Deferred; it requires post-treatment data and separate validation. |
+| Team and handoff | Three members are listed in project materials. The group number and instructor-approved model-archive transfer location are still needed. |
+| Submission materials | Report, PDF, presentation, and 64-entry portable ZIP refreshed on December 2; the ZIP has not been uploaded to GCR. |
 
-After these decisions, the team can agree on the detailed risk register and
-implementation roadmap before writing production code.
+### Remaining release gates
+
+1. Deploy the validation-selected checkpoint and reports, resolve the hosted
+   upload workflow, and verify an end-to-end inference and export.
+2. Add the actual group number, confirm authorized GCR access, and upload the
+   required ZIP. Transfer model weights only through instructor-approved
+   storage.
+
+External-cohort validation, uncertainty/OOD safeguards, clinical governance,
+DICOM/ADC support, multi-region labels, spatially registered anatomy overlays,
+and longitudinal analysis are future work. They are not Stage A acceptance
+criteria and should not be presented as clinical-ready functionality.
 
 ## 17. References
 

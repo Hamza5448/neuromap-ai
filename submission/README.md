@@ -1,19 +1,24 @@
 # NeuroMap submission package
 
-Prepared November 25, 2026 against the supplied AI2002 Project Statement,
-Software Category Evaluation Rubric, and Recommendations. The Recommendations
-document contains illustrative project examples; the Project Statement and
-Rubric define the mandatory deliverables and evaluation criteria.
+Prepared November 25, 2026 and refreshed December 2, 2026 against the supplied
+AI2002 Project Statement, Software Category Evaluation Rubric, and
+Recommendations. The Recommendations document contains illustrative project
+examples; the Project Statement and Rubric define the mandatory deliverables
+and evaluation criteria.
 
-The report and presentation explicitly identify Path A (Software-Based).
+The report and presentation explicitly identify Path A (Software-Based) and
+were refreshed with the derived precision summary, current deployment status,
+and 44-test count.
 The report lists Fizza Fatima (24i-3077), Irtaza Abid (24i-3085), and
 Hamza Ahmad (24i-3104). Add the actual group number before submission.
-The latest browser check shows that the deployed runtime lacks the preloaded-sample
-manifest and the selected model checkpoint, so hosted inference is not yet
-verified. The app header identifies all three members; its information alerts
-use high-contrast text on the dark theme. The formatted report and slides now
-record the latest deployment check; the report still has a group-number
-placeholder.
+On December 2 the hosted app loaded after its wake-up delay, but its sidebar
+reported unavailable validation comparison/threshold reports and showed the
+baseline checkpoint. A public validation upload did not expose a path to
+continue to inference, so hosted inference is not verified. The app header
+identifies two members, while the local refreshed app and materials identify
+all three; its information alerts use high-contrast text on the dark theme.
+The refreshed report and slides record the current status and 44-test result.
+The report still has a group-number placeholder.
 
 ## Deliverables
 
@@ -53,7 +58,8 @@ The model archive is included in the prepared package; the large public
 dataset is not. Creating the package does not submit it to GCR.
 The portable bundle is at `artifacts/NeuroMap_AI_Submission.zip`. The report
 still has a group-number placeholder because the number was not supplied.
-This screenshot confirms the app loads, not end-to-end cloud inference. The
-formatted report and slide deck should be refreshed before GCR upload.
+The team's screenshot and latest live check confirm that the hosted UI can
+load, not that hosted inference works. The package is prepared for local
+handoff; the group number and GCR upload remain outstanding.
 
 These are research-prototype results, not clinical evidence or medical advice.

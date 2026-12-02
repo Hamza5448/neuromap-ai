@@ -119,29 +119,35 @@ and checkpoints are ignored by Git. The generated split manifest also contains
 machine-specific absolute data paths and is ignored; recreate it on each
 machine from the documented seed and data root.
 
-## Planned execution order
+## Task A status and experiment reproduction
 
-1. Verify the environment and dataset access.
-2. Audit modalities, labels, geometry, and metadata.
-3. Create and freeze the patient-level split manifest.
-4. Implement preprocessing and a small overfitting test.
-5. Implement and train the baseline U-Net.
-6. Evaluate on held-out patients.
-7. Integrate inference into Streamlit.
-8. Test, document, and prepare the demonstration.
+As of December 2, 2026, the local Stage A research workflow is implemented:
+the corrected patient split is frozen, four model experiments completed 50
+epochs, validation-only model/threshold selection is complete, each model has
+one held-out evaluation, and the local Streamlit app supports inference,
+visual review, measurement, and export. The compatible Python 3.11 test run
+passed 44 tests.
 
-Create the split manifest before training:
+The selected augmented multimodal 2D model achieved held-out mean Dice 0.84895,
+IoU 0.75002, sensitivity 0.83788, derived patient-wise precision 0.87727, and
+mean absolute volume error 11.676 mL on 72 patients. These are research
+segmentation metrics, not clinical diagnostic accuracy.
 
-```powershell
-python prepare_data.py --data-root data/raw/Task01_BrainTumour
-```
-
-The manifest is written to `artifacts/splits/` and is reused by `train.py` so
-future runs cannot silently change patient membership.
+Remaining release gates are hosted inference, adding the group number, and
+uploading the required ZIP to GCR. On December 2, 2026, the hosted app loaded
+after its wake-up delay but warned that validation comparison and threshold
+reports were unavailable and showed `baseline_deduplicated.pt`, not the
+validation-selected augmented checkpoint. Uploading a public validation scan
+showed a modality-confirmation prompt without a visible control to continue, so
+no hosted inference was verified. See `reports/task_a_status.md` for current
+blockers. The commands below document how to reproduce the experiments on a
+fresh machine; they are not a request to retrain or reevaluate the current
+held-out test set.
 
 The error analysis found exact duplicate binary labels whose MRI volumes match
 after per-modality intensity normalization, including duplicates across the
-original split boundaries. Prepare a deduplicated split before the next run:
+original split boundaries. The final experiments used a fresh deduplicated
+manifest. To reproduce that split on a new machine:
 
 ```powershell
 python prepare_data.py `
@@ -261,27 +267,110 @@ report test results descriptively after model selection is frozen.
 
 ## Interactive app
 
-The sidebar lets the user choose the unaugmented or augmented multimodal 2D
-model, the FLAIR-only 2D model, or the 3D model. When the validation comparison
-report exists, its winning candidate becomes the default model. Each model
-loads its validation-selected threshold from its corresponding threshold
-report. The uploaded 4D NIfTI must contain T1, T1ce, T2, and FLAIR channels in
-that order; the FLAIR-only model uses its final channel. Override model paths
-with `NEUROMAP_CHECKPOINT` / `NEUROMAP_CONFIG` for unaugmented 2D,
-`NEUROMAP_AUGMENTED_CHECKPOINT` / `NEUROMAP_AUGMENTED_CONFIG` for augmented 2D,
-`NEUROMAP_FLAIR_CHECKPOINT` / `NEUROMAP_FLAIR_CONFIG` for FLAIR-only 2D, and
-`NEUROMAP_3D_CHECKPOINT` / `NEUROMAP_3D_CONFIG` for 3D.
-Inference stays disabled until the checkpoint's matching
-`<checkpoint-stem>_history.csv` confirms all configured epochs have completed.
+The interface defaults to a dark radiology palette and provides a multipage
+brain MRI workspace, case comparison, and study/recall mode. The sidebar lets
+the user choose the unaugmented or augmented multimodal 2D model, the
+FLAIR-only 2D model, or the 3D model. The app explains each model's MRI inputs
+and method in plain language. When the validation comparison report exists,
+its winning candidate becomes the default model, and a comparison table shows
+cohort-level validation metrics. These averages are not scores for the
+uploaded patient and are not clinical accuracy. Each model loads its
+validation-selected mask threshold from its corresponding threshold report.
 
-Run the interactive app after the multimodal checkpoint is present:
+The sidebar also provides a safe-use guide, an everyday-language MRI glossary,
+and an MRI image/overlay reading guide. The glossary can be searched and has an
+interactive sequence explainer. These pages describe the workflow, privacy
+cautions, and general terms; they are educational, not patient-specific medical
+advice. The workspace reports the physical volume of the highlighted region;
+when a reference mask is present, the exported summary also includes overlap
+metrics. Volume is not tumor severity, cancer probability, or the percentage
+of the brain affected. Users with scan questions are directed to the ordering
+clinician or a radiologist, who can determine whether specialist follow-up is
+appropriate.
+
+The uploaded 4D NIfTI must contain T1, T1ce, T2, and FLAIR channels in that
+order; the FLAIR-only model uses only the FLAIR channel. A reference mask is
+optional; without one, overlap-comparison metrics cannot be calculated.
+Override model paths with `NEUROMAP_CHECKPOINT` / `NEUROMAP_CONFIG` for
+unaugmented 2D, `NEUROMAP_AUGMENTED_CHECKPOINT` /
+`NEUROMAP_AUGMENTED_CONFIG` for augmented 2D, `NEUROMAP_FLAIR_CHECKPOINT` /
+`NEUROMAP_FLAIR_CONFIG` for FLAIR-only 2D, and `NEUROMAP_3D_CHECKPOINT` /
+`NEUROMAP_3D_CONFIG` for 3D.
+
+The output is a binary mask of the model-estimated whole-tumor region. The
+model uses image-intensity and spatial patterns in the selected MRI sequences;
+it does not use symptoms, blood tests, or medical history, and it does not
+provide a reliable case-specific feature explanation. It does not diagnose
+cancer or identify tumor type, grade, cause, or treatment. The volume is the
+physical volume of highlighted voxels. Dice and IoU describe mask overlap with
+a reference label, sensitivity describes how much of that reference region was
+captured, and volume error is the absolute difference from the reference volume.
+
+## Run the local MRI workspace
+
+From the NeuroMap project directory in PowerShell, start the app with:
 
 ```powershell
-streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py `
+    --server.address 127.0.0.1 `
+    --server.port 8501
 ```
 
-Set `NEUROMAP_CHECKPOINT` and `NEUROMAP_CONFIG` to use different local model
-artifacts.
+Open [http://127.0.0.1:8501](http://127.0.0.1:8501). The app provides
+multiplanar views, synchronized slice controls, a Plotly 3D intensity volume,
+validation-only demo cases, model/reference overlays, scan comparison, and an
+anatomy study glossary. Segmentation stays disabled until the selected
+checkpoint's `<checkpoint-stem>_history.csv` confirms all configured epochs
+have completed.
+
+### Manual smoke test
+
+1. Select **Validation demo** and choose `BRATS_029`. Confirm the model status
+   reports a complete training history and the scan grid and spacing appear.
+2. Select each available MRI series (**T1**, **T1ce**, **T2**, **FLAIR**).
+   Move the axial, sagittal, and coronal sliders and use the `−` / `+` step
+   buttons. Adjust **Window**, **Level**, and **Zoom**; verify the 2D
+   cross-reference lines update with the slice positions.
+3. In the 3D panel, rotate and zoom the volume, change overlay opacity, try
+   **Isolate mask surface** after inference, and test **Reset 3D view**.
+   The rendered volume is MRI intensity, not a registered anatomy atlas.
+4. Click **Run segmentation** and wait for it to finish. Select **AI estimate**
+   in the overlay control, then switch to **Reference label** to compare it
+   visually with the supplied annotation. They are separate layers.
+5. Expand **Export mask and measurement summary**. Download the NIfTI mask and
+   CSV; confirm the study ID and spacing. With a supplied reference mask, the
+   CSV includes Dice, IoU, sensitivity, and volume error. These are comparison
+   metrics for this annotated example, not a diagnosis.
+6. Open **Case / Scan Comparison**, change both validation studies, switch
+   series, move the matched-slice slider, and toggle reference labels. Then
+   open **Study & Recall Mode** and try search, category filters, **Pin
+   Markers**, and **Study / Practice** with **Reveal answer**.
+7. Optionally select **Upload NIfTI** and provide a four-channel MRI plus an
+   optional spatially aligned reference mask. A three-channel image or
+   mismatched reference geometry should be rejected with an explanatory
+   message. DICOM and ADC are not supported.
+
+For quantitative model evaluation, use the per-patient held-out reports in
+`reports/`, not visual inspection of one demo case. Thresholds and model choice
+were selected on validation data. The held-out test mean Dice for the selected
+augmented multimodal model is about 0.849 across 72 patients; this cohort score
+does not guarantee accuracy on an individual scan. Review
+[`reports/error_analysis.md`](./reports/error_analysis.md) for failure cases.
+The prototype has not been clinically validated and must not be used for
+diagnosis or treatment decisions.
+
+Uploads currently support a single four-channel NIfTI in T1, T1ce, T2, FLAIR
+order, plus an optional spatially aligned reference mask. DICOM and ADC are not
+implemented. The anatomy glossary is educational and is not spatially
+registered to the displayed scan; no lobar, vascular, ventricle, or tract atlas
+overlay is available. The visible AI and reference masks are the only
+spatially rendered overlays. Change from the default dark theme with the
+sidebar light-mode toggle.
+
+Set `NEUROMAP_CHECKPOINT` / `NEUROMAP_CONFIG`,
+`NEUROMAP_AUGMENTED_CHECKPOINT` / `NEUROMAP_AUGMENTED_CONFIG`,
+`NEUROMAP_FLAIR_CHECKPOINT` / `NEUROMAP_FLAIR_CONFIG`, or
+`NEUROMAP_3D_CHECKPOINT` / `NEUROMAP_3D_CONFIG` to override local model paths.
 
 ## GPU training in Google Colab
 
@@ -321,7 +410,13 @@ manifest while using paths valid in Colab.
 
 Open the deployed NeuroMap app at
 [neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app](https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/).
-For a quick exhibition run:
+At the December 2, 2026 check, the hosted app loaded after its wake-up delay.
+However, it reported unavailable validation comparison/threshold data and
+showed the baseline checkpoint. A public validation scan upload reached a
+modality-confirmation prompt, but no visible control allowed the workflow to
+continue. Hosted inference is not verified; use the local run instructions
+above for current functional testing. Once the selected model artifacts and
+complete app workflow are deployed, use this quick exhibition workflow:
 
 1. Select **Upload a 4D NIfTI**.
 2. Upload one Task01_BrainTumour image from `imagesTr` (`.nii` or `.nii.gz`).
@@ -333,13 +428,11 @@ For a quick exhibition run:
 The app's validation-comparison and threshold notices explain when it falls
 back to the unaugmented model or configured threshold. If either notice is
 shown, confirm the matching validation JSON reports are available to the
-deployed app before presenting its model-selection results. The info notices
-use high-contrast text against the dark theme. The preloaded-sample option
-requires the split manifest and dataset paths, which are not included in the
-public repository; it currently reports a missing manifest on the deployed
-app. Model checkpoints are also excluded from Git, so confirm the deployed
-runtime has its checkpoint before treating successful upload as proof that
-inference works.
+deployed app before presenting its model-selection results. The preloaded-sample option requires the split manifest and dataset paths,
+which are not included in the public repository; a prior manual check
+reported a missing manifest on the deployed app. Model checkpoints are also
+excluded from Git, so confirm the deployed runtime has its checkpoint before
+treating successful upload as proof that inference works.
 
 ## Final submission materials
 
@@ -349,21 +442,21 @@ updated against the AI2002 project statement and Software Category rubric.
 The presentation has 13 slides and includes both aggregate metrics and an
 individual validation overlay example.
 
-The deployment URL above was provided by the team. The latest manual check
-found that the hosted runtime lacks the preloaded manifest and selected model
-checkpoint, so inference and exports still need verification. The final
-one-ZIP upload to GCR remains outstanding. Add the actual group number before
-submission if required; all three members' names and roll numbers are included
-in the app header, report, and presentation. The model archive is included in
-the submission package, not in Git; the public dataset must be downloaded
-separately.
+The deployment URL above was provided by the team. The latest check found the
+service eventually loads, but the deployed UI lacks validation reports and
+shows the baseline rather than the selected model. A public validation scan
+upload did not expose a path to run inference. Hosted inference and exports
+remain unverified. The final one-ZIP upload to GCR remains outstanding. Add
+the actual group number before submission if required; all three members'
+names and roll numbers are included in the local app, report, and
+presentation. The model archive is included in the submission package, not in
+Git; the public dataset must be downloaded separately.
 
 The portable submission bundle containing source code, report, presentation,
 evaluation evidence, and the model archive is
-`artifacts/NeuroMap_AI_Submission.zip`. Rebuild it after any final edits. The
-report still has a group-number placeholder because the number was not
-provided; fill it in before GCR upload if required by the instructor. The ZIP
-does not contain the dataset.
+`artifacts/NeuroMap_AI_Submission.zip`. The report still has a group-number
+placeholder because the number was not provided; fill it in before GCR upload
+if required by the instructor. The ZIP does not contain the dataset.
 
 The four trained checkpoints and their histories, configurations, and
 validation reports are bundled locally as

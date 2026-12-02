@@ -1,7 +1,7 @@
 # NeuroMap AI: Multimodal Brain MRI Segmentation and Volumetric Analysis
 
 **Final project report**  
-Prepared November 25, 2026  
+**Prepared:** November 25, 2026 · **Updated:** December 2, 2026
 Course: AI2002 Artificial Intelligence, Semester Project - Fall 2026  
 Selected path: **Path A - Software-Based**  
 Project stage: Stage A research prototype  
@@ -27,8 +27,9 @@ FLAIR-only 2D U-Net, and patch-based four-modality 3D U-Net.
 Thresholds and the final model were selected using validation patients only.
 The augmented multimodal 2D model ranked first by validation Dice
 (0.88615 at threshold 0.75). It achieved test Dice 0.84895, IoU 0.75002,
-sensitivity 0.83788, and mean absolute volume error 11.67610 mL on the
-72-patient held-out test split. Each model was evaluated once on that split.
+sensitivity 0.83788, derived patient-wise precision 0.87727, and mean
+absolute volume error 11.67610 mL on the 72-patient held-out test split. Each
+model was evaluated once on that split.
 A Streamlit application supports MRI input, inference, overlays, measurements,
 and NIfTI/CSV exports. Tests and local browser smoke checks passed. Results
 are limited to one public dataset and one internal held-out split; no external
@@ -148,6 +149,9 @@ Metrics are patient-level volume scores aggregated as macro means:
 - **Dice:** overlap between prediction and reference.
 - **IoU:** intersection divided by union.
 - **Sensitivity:** fraction of reference tumor voxels recovered.
+- **Precision:** fraction of predicted tumor voxels matching the reference.
+  Patient-wise precision is derived from each case's stored Dice and
+  sensitivity; it was not used for model selection.
 - **Absolute volume error:** absolute predicted/reference volume difference
   in mL.
 
@@ -170,12 +174,19 @@ single metric chosen after inspecting the test set.
 Each row is one evaluation on the same 72-patient held-out test set, using
 the threshold selected on validation.
 
-| Model | Threshold | Dice | IoU | Sensitivity | Absolute volume error (mL) |
-|---|---:|---:|---:|---:|---:|
-| Augmented multimodal 2D (selected) | 0.75 | 0.84895 | 0.75002 | 0.83788 | 11.67610 |
-| Unaugmented multimodal 2D | 0.65 | 0.83444 | 0.72762 | 0.81923 | 11.30874 |
-| FLAIR-only 2D | 0.75 | 0.78574 | 0.66519 | 0.79234 | 12.77144 |
-| Patch-based multimodal 3D | 0.80 | 0.83741 | 0.73782 | 0.86814 | 11.50800 |
+| Model | Threshold | Dice | IoU | Sensitivity | Precision* | Absolute volume error (mL) |
+|---|---:|---:|---:|---:|---:|---:|
+| Augmented multimodal 2D (selected) | 0.75 | 0.84895 | 0.75002 | 0.83788 | 0.87727 | 11.67610 |
+| Unaugmented multimodal 2D | 0.65 | 0.83444 | 0.72762 | 0.81923 | 0.87035 | 11.30874 |
+| FLAIR-only 2D | 0.75 | 0.78574 | 0.66519 | 0.79234 | 0.79705 | 12.77144 |
+| Patch-based multimodal 3D | 0.80 | 0.83741 | 0.73782 | 0.86814 | 0.83173 | 11.50800 |
+
+*Precision is reconstructed per patient from saved Dice \(D\) and sensitivity
+\(R\): \(P = D R / (2R-D)\), then macro-averaged across the 72 patients. It
+was not directly logged and did not influence model selection. Overall voxel
+accuracy and specificity are not reported: the saved summaries do not contain
+true-negative counts, and accuracy would be dominated by the large background
+class.
 
 Augmented multimodal 2D had the highest test Dice in this comparison, while
 3D had the highest test sensitivity. The baseline had the lowest mean
@@ -205,7 +216,7 @@ Streamlit health endpoint returned HTTP 200. Both export files were downloaded
 to the local Downloads folder and checked: the mask is a binary NIfTI volume
 with shape 240 x 240 x 155 and 1 mm voxel spacing; the CSV contains the patient
 identifier, threshold, spacing, predicted/reference volumes, and evaluation
-metrics. The 40-test suite includes representative 2D and 3D inference,
+metrics. The 44-test suite includes representative 2D and 3D inference,
 checkpoint and split handling, corrupt NIfTI input, wrong channel count,
 reference-geometry mismatch, metric edge cases, and NIfTI export geometry.
 
@@ -249,11 +260,14 @@ used for the final model comparison.
    tumor-burden determination.
 4. **No uncertainty estimates.** The reported point metrics do not describe
    all sources of model or annotation uncertainty.
-5. **Deployment.** A public Streamlit Community Cloud instance is available,
-   but the latest manual check found the preloaded-sample manifest and model
-   checkpoint missing from its runtime. Hosted inference is not yet verified.
-   Security review, workflow validation, and clinical governance are also
-   outside this research prototype.
+5. **Deployment.** The Streamlit Community Cloud URL loaded after its
+   December 2, 2026 wake-up delay. It warned that validation comparison and
+   threshold reports were unavailable and showed `baseline_deduplicated.pt`
+   rather than the validation-selected augmented checkpoint. A public
+   validation scan upload showed a modality-confirmation prompt without a
+   visible control to continue, so hosted inference is not verified. Security
+   review, workflow validation, and clinical governance are also outside this
+   research prototype.
 6. **Submission.** Path A requires a working Streamlit deployment. Restore the
    required artifacts and complete an end-to-end inference check. The group
    must also submit one ZIP containing the required deliverables on GCR;
@@ -276,10 +290,14 @@ official MSD source; regenerate the split on the receiving computer using the
 command in `artifact_access.md`, because the training manifest contains
 machine-specific absolute paths.
 
-The deployed Streamlit UI is accessible, but the latest manual check found
-that its preloaded manifest and model checkpoint are missing. Restore the
-required artifacts and verify inference before relying on cloud deployment.
-The required GCR submission remains outstanding.
+The deployed Streamlit app loaded after its wake-up delay, but the live
+sidebar reported missing validation comparison/threshold reports and showed
+the baseline checkpoint instead of the selected augmented model. Uploading a
+public validation scan displayed a modality-confirmation prompt without a
+visible control to proceed. No hosted inference was verified. Deploy the
+selected checkpoint and reports, resolve the upload workflow, and verify
+inference before relying on cloud deployment. The required GCR submission
+remains outstanding.
 
 ## 9. Conclusion
 

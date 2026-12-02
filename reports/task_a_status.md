@@ -1,6 +1,6 @@
 # Task A status
 
-Last updated: November 26, 2026; deployment status includes the team's
+Last updated: December 2, 2026; deployment status includes the team's
 manual Streamlit Community Cloud check.
 
 ## Completed
@@ -15,9 +15,12 @@ manual Streamlit Community Cloud check.
 - Implemented the Streamlit workflow for MRI upload/sample selection,
   multimodal 2D, FLAIR-only 2D, and 3D model selection, modality and slice
   navigation, overlays, reference metrics, and export.
-- The full test suite passes: 40 tests, including 3D patch loading,
+- The full test suite passed: 44 tests, including 3D patch loading,
   sliding-window inference, checkpoint loading, validation-only model
   selection, and inference gating until all configured training epochs finish.
+- Reran the full suite from the project root using the available compatible
+  Python 3.11 environment: 44 passed in 5.93 seconds. Python compileall and
+  `git diff --check` also passed.
 - Evaluated the clean unaugmented baseline once on the corrected 72-patient
   held-out test split using its validation-selected threshold of 0.65:
   mean Dice 0.83444, IoU 0.72762, sensitivity 0.81923, and absolute volume
@@ -39,10 +42,19 @@ manual Streamlit Community Cloud check.
   held-out test split, using their validation-selected thresholds. Test Dice:
   augmented 2D 0.84895, unaugmented 2D 0.83444, FLAIR-only 2D 0.78574, and 3D
   0.83741. Validation selection remains frozen on augmented 2D.
+- Patient-wise precision was derived from the saved Dice and sensitivity
+  values without rerunning held-out evaluation: augmented 2D 0.87727,
+  unaugmented 2D 0.87035, FLAIR-only 2D 0.79705, and 3D 0.83173.
 - Polished and visually reviewed the Streamlit interface. The local app passed
   end-to-end smoke runs on validation patient BRATS_029 with augmented 2D and
   3D inference, overlays, measurements, and CUDA. The app health endpoint
   returned HTTP 200, and inference remains gated on complete training history.
+- The latest browser check confirmed all four MRI series, slice stepping,
+  comparison and study navigation, Practice-mode reveal, and the light/dark
+  toggle. On BRATS_029, the AI estimate rendered with a predicted volume of
+  17.552 mL; the AI/reference overlay selector, enabled mask-isolation toggle,
+  and 3D reset control were exercised. The theme changed between the expected
+  dark (#090D14) and light (#F3F7FA) backgrounds.
 - Both browser exports were downloaded and verified: the NIfTI mask is binary,
   240 x 240 x 155 with 1 mm spacing, and the CSV contains the expected
   measurement fields and values.
@@ -50,29 +62,38 @@ manual Streamlit Community Cloud check.
   Browser inspection measured at least 11.6:1 contrast for the info message
   styling against both ends of its gradient background.
 - Final results and error-analysis docs include the 3D held-out metrics. The
-  final test suite passes (40 tests), and Python compileall succeeds.
+  final test suite passed (44 tests), and Python compileall succeeds.
 
 ## Blocked or pending
+
+- The project-local `.venv` is incomplete (missing NumPy, NiBabel, and
+  Streamlit; its PyTorch cannot load `c10_cuda.dll`). The full suite passed
+  using the available compatible Python 3.11 environment; rebuild the local
+  `.venv` from the documented requirements for a portable setup.
 
 - The code is merged into the GitHub `main` branch. Final report, presentation,
   pipeline diagram, qualitative validation figure, and artifact-access
   instructions are prepared in `submission/` and updated against the supplied
   AI2002 Project Statement and Software Category Rubric.
-- The team-provided screenshot confirms that the app is running on Streamlit
-  Community Cloud, but the latest manual check found the preloaded-sample
-  manifest and selected model checkpoint missing from the deployed runtime.
-  Restore the required artifacts and complete an inference test before
-  claiming the hosted workflow is operational.
-- The high-contrast UI update is merged into `main`. The new team-member
-  attribution and clearer missing-checkpoint message still need to be merged
-  and redeployed.
+- On December 2, the hosted app loaded after its wake-up delay. Its sidebar
+  warned that validation comparison and threshold reports were unavailable
+  and showed `baseline_deduplicated.pt`, not the validation-selected
+  augmented checkpoint. Uploading the public validation image BRATS_029
+  reached a modality-confirmation prompt, but no visible control allowed
+  inference to continue. The upload was removed. Hosted inference is not
+  verified; deploy the selected checkpoint/reports and resolve the upload
+  workflow before claiming the hosted app is operational.
+- The latest theme/readability and submission updates are on the
+  project-specific branch but have not been included in the hosted deployment.
 - The report now lists Fizza Fatima (24i-3077), Irtaza Abid (24i-3085), and
   Hamza Ahmad (24i-3104).
   Add the group number before submission; it was not provided.
-- The portable ZIP at `artifacts/NeuroMap_AI_Submission.zip` contains source,
-  report, presentation, evaluation evidence, and the model archive. Rebuild it
-  after final edits. The report still has a group-number placeholder because
-  no group number was supplied; replace it before GCR upload if required.
+- Rebuilt and integrity-checked `artifacts/NeuroMap_AI_Submission.zip` on
+  December 2. It contains 64 entries (28.4 MB), including the refreshed
+  report, presentation, app/theme source, tests, and model archive; it excludes
+  the dataset and Python environment. The report still has a group-number
+  placeholder because no group number was supplied; replace it before GCR
+  upload if required.
 - The four final checkpoints and histories are packaged locally in the
   Git-ignored `artifacts/submission_models_2026-11-25.zip` (SHA-256 is in
   `submission/artifact_access.md`). Share that archive using
