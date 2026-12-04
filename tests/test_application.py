@@ -1,4 +1,4 @@
-import gzip
+﻿import gzip
 
 import nibabel as nib
 import numpy as np
@@ -16,6 +16,7 @@ from src.neuromap.application import (
     summarize_prediction,
     validate_multimodal_image,
 )
+from src.neuromap.preprocessing import normalize_modalities
 
 
 class PositiveLogitModel(nn.Module):
@@ -24,6 +25,17 @@ class PositiveLogitModel(nn.Module):
             (images.shape[0], 1, images.shape[2], images.shape[3]),
             device=images.device,
         )
+
+
+class SingleChannelLogitModel(PositiveLogitModel):
+    def __init__(self) -> None:
+        super().__init__()
+        self.inputs: torch.Tensor | None = None
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        assert images.shape[1] == 1
+        self.inputs = images.detach().cpu()
+        return super().forward(images)
 
 
 def test_load_nifti_bytes_reads_gzipped_multimodal_volume():
@@ -74,6 +86,29 @@ def test_predict_volume_restores_binary_prediction_to_native_shape():
     assert prediction.shape == (3, 5, 2)
     assert prediction.dtype == np.bool_
     assert prediction.all()
+
+
+def test_predict_volume_supports_flair_only_models():
+    image = np.zeros((2, 2, 1, 4), dtype=np.float32)
+    image[:, :, 0, 0] = [[1, 2], [3, 4]]
+    image[:, :, 0, 3] = [[4, 3], [2, 1]]
+    model = SingleChannelLogitModel()
+
+    prediction = predict_volume(
+        model,
+        image,
+        image_size=(2, 2),
+        threshold=0.5,
+        batch_size=1,
+        device=torch.device("cpu"),
+        modalities=("flair",),
+    )
+
+    assert prediction.shape == (2, 2, 1)
+    assert prediction.all()
+    assert model.inputs is not None
+    expected_flair = normalize_modalities(image[:, :, 0, :])[:, :, 3]
+    np.testing.assert_allclose(model.inputs[0, 0].numpy(), expected_flair)
 
 
 def test_prediction_summary_and_nifti_export_preserve_physical_geometry():

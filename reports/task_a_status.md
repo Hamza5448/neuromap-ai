@@ -1,4 +1,4 @@
-# Task A status
+﻿# Task A status
 
 Last updated: December 4, 2026; includes a fresh local UI smoke test and
 Group 8 submission metadata.

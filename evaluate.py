@@ -1,4 +1,4 @@
-"""Evaluate a trained model on the patient-level held-out test split."""
+﻿"""Evaluate a trained model on the patient-level held-out test split."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 
 from src.neuromap.data_loader import MRISliceDataset, PatientCase, load_split_manifest
 from src.neuromap.inference import infer, load_checkpoint
-from src.neuromap.metrics import dice_score, iou_score, r2_score, sensitivity_score
+from src.neuromap.metrics import dice_score, iou_score, sensitivity_score
 from src.neuromap.preprocessing import prepare_mask
 from src.neuromap.volume import mask_volume_ml
 
@@ -162,14 +162,6 @@ def main() -> None:
         "reference_volume_ml",
         "volumetric_error_ml",
     )
-    mean_metrics: dict[str, float | None] = {
-        name: float(np.mean([result[name] for result in results]))
-        for name in metric_names
-    }
-    mean_metrics["volume_r2"] = r2_score(
-        np.asarray([result["predicted_volume_ml"] for result in results]),
-        np.asarray([result["reference_volume_ml"] for result in results]),
-    )
     report = {
         "checkpoint": str(args.checkpoint),
         "manifest": str(args.manifest),
@@ -179,7 +171,10 @@ def main() -> None:
         "model_input_size": list(image_size),
         "native_grid_resampling": "nearest",
         "test_patient_count": len(results),
-        "mean_metrics": mean_metrics,
+        "mean_metrics": {
+            name: float(np.mean([result[name] for result in results]))
+            for name in metric_names
+        },
         "cases": results,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -188,11 +183,6 @@ def main() -> None:
     print(f"Evaluated {len(results)} held-out patients on {device}.")
     for name in ("dice", "iou", "sensitivity", "volumetric_error_ml"):
         print(f"mean_{name}={report['mean_metrics'][name]:.5f}")
-    volume_r2 = report["mean_metrics"]["volume_r2"]
-    if volume_r2 is None:
-        print("volume_r2=undefined (constant reference volumes)")
-    else:
-        print(f"volume_r2={volume_r2:.5f}")
     print(f"Report: {args.output}")
 
 

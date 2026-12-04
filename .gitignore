@@ -12,6 +12,8 @@ reports/*
 !reports/.gitkeep
 !reports/*.json
 !reports/*.md
+!reports/*.txt
+reports/error_analysis/
 
 # Python cache and local environments
 __pycache__/

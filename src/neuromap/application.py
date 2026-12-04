@@ -1,4 +1,4 @@
-"""Input validation, inference, and export helpers for the Stage A application."""
+﻿"""Input validation, inference, and export helpers for the Stage A application."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ import torch.nn.functional as functional
 from .metrics import dice_score, iou_score, sensitivity_score
 from .preprocessing import normalize_modalities, prepare_mask
 from .volume import mask_volume_ml
+
+_MRI_MODALITY_INDICES = {"t1": 0, "t1ce": 1, "t2": 2, "flair": 3}
 
 
 def load_nifti_bytes(payload: bytes) -> nib.Nifti1Image:
@@ -76,11 +78,16 @@ def predict_volume(
     threshold: float,
     batch_size: int,
     device: torch.device,
-    modalities: tuple[str, ...] | None = None,
+    modalities: tuple[str, ...] = ("t1", "t1ce", "t2", "flair"),
 ) -> np.ndarray:
     """Predict and restore a binary mask on the input volume's native voxel grid."""
     if image.ndim != 4 or image.shape[-1] != 4:
         raise ValueError("Expected image shape (height, width, depth, 4).")
+    if not modalities or len(set(modalities)) != len(modalities):
+        raise ValueError("Select one or more distinct MRI modalities.")
+    unknown_modalities = set(modalities) - _MRI_MODALITY_INDICES.keys()
+    if unknown_modalities:
+        raise ValueError(f"Unknown MRI modalities: {sorted(unknown_modalities)}")
     if not np.isfinite(image).all():
         raise ValueError("The MRI volume contains non-finite voxel values.")
     if not 0 < threshold < 1:
@@ -99,6 +106,8 @@ def predict_volume(
                 for index in range(start, stop)
             ]
         )
+        modality_indices = [_MRI_MODALITY_INDICES[name] for name in modalities]
+        normalized = normalized[..., modality_indices]
         inputs = torch.from_numpy(normalized).permute(0, 3, 1, 2).contiguous()
         inputs = functional.interpolate(
             inputs,

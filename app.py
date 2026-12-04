@@ -1,4 +1,4 @@
-"""NeuroMap multipage Streamlit entry point."""
+﻿"""NeuroMap multipage Streamlit entry point."""
 
 from __future__ import annotations
 
