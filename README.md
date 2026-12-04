@@ -133,8 +133,9 @@ IoU 0.75002, sensitivity 0.83788, derived patient-wise precision 0.87727, and
 mean absolute volume error 11.676 mL on 72 patients. These are research
 segmentation metrics, not clinical diagnostic accuracy.
 
-Remaining release gates are hosted inference, adding the group number, and
-uploading the required ZIP to GCR. On December 2, 2026, the hosted app loaded
+Remaining release gates are hosted inference and uploading the required ZIP
+to GCR. Group 8 is recorded in the submission materials. On December 2, 2026,
+the hosted app loaded
 after its wake-up delay but warned that validation comparison and threshold
 reports were unavailable and showed `baseline_deduplicated.pt`, not the
 validation-selected augmented checkpoint. Uploading a public validation scan
@@ -410,13 +411,14 @@ manifest while using paths valid in Colab.
 
 Open the deployed NeuroMap app at
 [neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app](https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/).
-At the December 2, 2026 check, the hosted app loaded after its wake-up delay.
-However, it reported unavailable validation comparison/threshold data and
-showed the baseline checkpoint. A public validation scan upload reached a
-modality-confirmation prompt, but no visible control allowed the workflow to
-continue. Hosted inference is not verified; use the local run instructions
-above for current functional testing. Once the selected model artifacts and
-complete app workflow are deployed, use this quick exhibition workflow:
+At the December 4, 2026 check, the hosted app woke and loaded, but it reported
+unavailable validation comparison/threshold data and selected the baseline
+checkpoint. Uploading public validation case BRATS_029 and confirming channel
+order displayed the expected volume shape and spacing, then reported that the
+checkpoint was missing and left **Run segmentation** disabled. Hosted
+inference is not verified; use the local run instructions above for current
+functional testing. Once the selected model artifacts and complete app
+workflow are deployed, use this quick exhibition workflow:
 
 1. Select **Upload a 4D NIfTI**.
 2. Upload one Task01_BrainTumour image from `imagesTr` (`.nii` or `.nii.gz`).
@@ -442,21 +444,19 @@ updated against the AI2002 project statement and Software Category rubric.
 The presentation has 13 slides and includes both aggregate metrics and an
 individual validation overlay example.
 
-The deployment URL above was provided by the team. The latest check found the
-service eventually loads, but the deployed UI lacks validation reports and
-shows the baseline rather than the selected model. A public validation scan
-upload did not expose a path to run inference. Hosted inference and exports
-remain unverified. The final one-ZIP upload to GCR remains outstanding. Add
-the actual group number before submission if required; all three members'
-names and roll numbers are included in the local app, report, and
-presentation. The model archive is included in the submission package, not in
-Git; the public dataset must be downloaded separately.
+The deployment URL above was provided by the team. The deployed UI currently
+lacks validation reports and the selected checkpoint, so hosted inference and
+exports remain unverified. The final one-ZIP upload to GCR remains
+outstanding. Group 8 and all three members' names and roll numbers are
+recorded in the local app, report, and presentation. The model archive is
+included in the submission package, not in Git; the public dataset must be
+downloaded separately.
 
 The portable submission bundle containing source code, report, presentation,
 evaluation evidence, and the model archive is
-`artifacts/NeuroMap_AI_Submission.zip`. The report still has a group-number
-placeholder because the number was not provided; fill it in before GCR upload
-if required by the instructor. The ZIP does not contain the dataset.
+`artifacts/NeuroMap_AI_Submission_Group8.zip`. The ZIP does not contain the
+dataset. Hosted inference remains a known limitation; see the report and
+task status for details.
 
 The four trained checkpoints and their histories, configurations, and
 validation reports are bundled locally as

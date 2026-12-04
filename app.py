@@ -75,6 +75,11 @@ def main() -> None:
     with st.sidebar:
         st.toggle("Light mode", key="nm_light_mode")
         st.caption("Local research workspace · NIfTI data stays on this machine.")
+        st.markdown(
+            "**AI2002 · Group 8**  \n"
+            "Fizza Fatima (24i-3077) · Irtaza Abid (24i-3085) · "
+            "Hamza Ahmad (24i-3104)"
+        )
     apply_theme(bool(st.session_state["nm_light_mode"]))
     navigation.run()
 

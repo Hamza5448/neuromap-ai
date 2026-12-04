@@ -282,6 +282,16 @@ def main() -> None:
     ensure_slice_state(scan, fingerprint)
     st.session_state["nm_current_scan"] = scan
     st.session_state["nm_current_scan_fingerprint"] = fingerprint
+    upload_order_confirmed = True
+    if st.session_state.get("nm_study_source") == "Upload NIfTI":
+        if st.session_state.get("nm_upload_confirmation_fingerprint") != fingerprint:
+            st.session_state["nm_upload_modalities_confirmed"] = False
+            st.session_state["nm_upload_confirmation_fingerprint"] = fingerprint
+        upload_order_confirmed = st.checkbox(
+            "I confirm the NIfTI channels are ordered T1, T1ce, T2, FLAIR",
+            key="nm_upload_modalities_confirmed",
+            help="The model expects this exact channel order; it cannot infer sequence labels from voxel data.",
+        )
 
     specs = _model_specs()
     comparison_path = Path("reports/task_a_validation_model_comparison.json")
@@ -368,7 +378,12 @@ def main() -> None:
 
     history_epochs = completed_epochs(checkpoint_path) if checkpoint_path.is_file() else None
     required_epochs = int(config["training"]["epochs"])
-    ready = checkpoint_path.is_file() and history_epochs is not None and history_epochs >= required_epochs
+    model_ready = (
+        checkpoint_path.is_file()
+        and history_epochs is not None
+        and history_epochs >= required_epochs
+    )
+    ready = model_ready and upload_order_confirmed
     if not checkpoint_path.is_file():
         st.error(f"Model checkpoint not found: {checkpoint_path}")
     elif history_epochs is None:
@@ -380,6 +395,8 @@ def main() -> None:
         )
     else:
         st.caption(f"Verified training history · {history_epochs}/{required_epochs} epochs")
+        if not upload_order_confirmed:
+            st.info("Confirm the uploaded NIfTI channel order above to enable inference.")
     run_column, guidance_column = st.columns([1.1, 3.9])
     with run_column:
         if st.button(

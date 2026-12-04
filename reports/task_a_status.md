@@ -1,7 +1,12 @@
 # Task A status
 
-Last updated: December 2, 2026; deployment status includes the team's
-manual Streamlit Community Cloud check.
+Last updated: December 4, 2026; includes a fresh local UI smoke test and
+Group 8 submission metadata.
+
+Latest release check: the local Streamlit app is intentionally running at
+`http://127.0.0.1:8501/`; its health endpoint returned HTTP 200. The current
+test run passed all 44 tests in 11.81 seconds. Hosted inference and the GCR
+upload remain unverified/outstanding.
 
 ## Completed
 
@@ -55,45 +60,58 @@ manual Streamlit Community Cloud check.
   17.552 mL; the AI/reference overlay selector, enabled mask-isolation toggle,
   and 3D reset control were exercised. The theme changed between the expected
   dark (#090D14) and light (#F3F7FA) backgrounds.
-- Both browser exports were downloaded and verified: the NIfTI mask is binary,
-  240 x 240 x 155 with 1 mm spacing, and the CSV contains the expected
-  measurement fields and values.
-- Updated the app header with both team members and improved alert contrast.
+- An earlier browser run downloaded and checked both exports. On December 4,
+  the NIfTI mask was freshly downloaded and verified as binary, 240 x 240 x
+  155 with 1 mm spacing. The CSV control was exercised, but a fresh CSV file
+  was not confirmed; the previously downloaded November 26 CSV and its fields
+  had been checked earlier.
+- Updated the app sidebar with Group 8 and all three team members; improved
+  alert contrast.
   Browser inspection measured at least 11.6:1 contrast for the info message
   styling against both ends of its gradient background.
+- Reran the full test suite on December 4 using the complete Python 3.11
+  environment: 44 passed. Started the local Streamlit app at
+  `http://127.0.0.1:8501/`; its health endpoint returned HTTP 200.
+- Tested the current local app with validation study BRATS_029. The
+  validation-selected augmented multimodal 2D model ran on the NVIDIA RTX
+  4000 Ada GPU after confirming 50/50 training epochs, displayed the MRI and
+  segmentation overlay, and returned a 17.55 mL estimate with no inference
+  error.
+- Set the group number to 8 and added the group and all three members to the
+  report, presentation, project brief, submission checklist, and app sidebar.
 - Final results and error-analysis docs include the 3D held-out metrics. The
   final test suite passed (44 tests), and Python compileall succeeds.
+- Rebuilt and integrity-checked
+  `artifacts/NeuroMap_AI_Submission_Group8.zip` after the final document
+  updates. It contains 64 files, including the refreshed report, presentation,
+  app/theme source, tests, and model archive; the dataset and Python environment
+  are excluded. `ZipFile.testzip()` passed.
 
 ## Blocked or pending
 
-- The project-local `.venv` is incomplete (missing NumPy, NiBabel, and
-  Streamlit; its PyTorch cannot load `c10_cuda.dll`). The full suite passed
-  using the available compatible Python 3.11 environment; rebuild the local
-  `.venv` from the documented requirements for a portable setup.
+- The project-local `.venv` remains incomplete. The current app and full test
+  suite were verified using the available external Python 3.11 environment at
+  `E:\NeuroMap\.venv`; rebuild the project-local `.venv` from documented
+  requirements for a portable setup.
 
-- The code is merged into the GitHub `main` branch. Final report, presentation,
-  pipeline diagram, qualitative validation figure, and artifact-access
-  instructions are prepared in `submission/` and updated against the supplied
-  AI2002 Project Statement and Software Category Rubric.
-- On December 2, the hosted app loaded after its wake-up delay. Its sidebar
-  warned that validation comparison and threshold reports were unavailable
-  and showed `baseline_deduplicated.pt`, not the validation-selected
-  augmented checkpoint. Uploading the public validation image BRATS_029
-  reached a modality-confirmation prompt, but no visible control allowed
-  inference to continue. The upload was removed. Hosted inference is not
-  verified; deploy the selected checkpoint/reports and resolve the upload
-  workflow before claiming the hosted app is operational.
-- The latest theme/readability and submission updates are on the
-  project-specific branch but have not been included in the hosted deployment.
-- The report now lists Fizza Fatima (24i-3077), Irtaza Abid (24i-3085), and
-  Hamza Ahmad (24i-3104).
-  Add the group number before submission; it was not provided.
-- Rebuilt and integrity-checked `artifacts/NeuroMap_AI_Submission.zip` on
-  December 2. It contains 64 entries (28.4 MB), including the refreshed
-  report, presentation, app/theme source, tests, and model archive; it excludes
-  the dataset and Python environment. The report still has a group-number
-  placeholder because no group number was supplied; replace it before GCR
-  upload if required.
+- The latest code is on the project-specific
+  `docs/final-submission-materials` branch, not yet merged into `main`. Final
+  report, presentation, pipeline diagram, qualitative validation figure, and
+  artifact-access instructions are in `submission/`. The official project
+  statement, Software Category rubric, and recommendations were reviewed from
+  the supplied course files; the requirement audit is in `submission/README.md`.
+- The December 4 hosted-app check woke and loaded the deployment, but it
+  reported missing validation comparison/threshold reports and selected
+  `baseline_deduplicated.pt`. Uploading public validation case BRATS_029 and
+  confirming its channel order displayed the expected 240 x 240 x 155 volume
+  with 1 mm spacing, then reported the checkpoint missing and left
+  **Run segmentation** disabled. The sample was removed and the page reloaded.
+  Hosted inference remains unverified; deploy the selected checkpoint and
+  reports, then verify inference and exports.
+- The project branch has not been included in the hosted deployment.
+- Group 8 is set; the report lists Fizza Fatima (24i-3077), Irtaza Abid
+  (24i-3085), and Hamza Ahmad (24i-3104).
+- The Group 8 ZIP is prepared for team upload but has not been submitted to GCR.
 - The four final checkpoints and histories are packaged locally in the
   Git-ignored `artifacts/submission_models_2026-11-25.zip` (SHA-256 is in
   `submission/artifact_access.md`). Share that archive using

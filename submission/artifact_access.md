@@ -1,5 +1,8 @@
 # Dataset and model artifact handoff
 
+**Course group:** 8. The course requires one member to submit one ZIP for the
+group on GCR; coordinate the single upload with all teammates.
+
 ## Dataset
 
 The experiment uses the labeled **Medical Segmentation Decathlon,
@@ -71,8 +74,13 @@ the dataset and checkpoint archive, then start the app:
 streamlit run app.py
 ```
 
-The team has provided a screenshot of the app running on Streamlit Community
-Cloud. The latest manual check found the preloaded-sample manifest and selected
-model checkpoint missing from the deployed runtime. Restore the required
-artifacts and test live inference before relying on the hosted app. The app is
-a research prototype, not a clinical service.
+The Streamlit Community Cloud app was checked on December 4, 2026. It woke
+and loaded, but reported missing validation comparison/threshold data and
+selected `baseline_deduplicated.pt`. Uploading public validation case
+BRATS_029 and confirming the T1, T1ce, T2, FLAIR order displayed its expected
+240 x 240 x 155 shape and 1 mm spacing, then reported that
+`artifacts/checkpoints/baseline_deduplicated.pt` was missing; **Run
+segmentation remained disabled**. Hosted inference is not verified. Deploy
+the selected checkpoint and matching validation reports, then verify hosted
+inference and exports. The app is a research prototype, not a clinical
+service.

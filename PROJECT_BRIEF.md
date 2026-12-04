@@ -388,16 +388,15 @@ completed to date:
 | FLAIR-only comparison | Completed alongside multimodal 2D and patch-based 3D experiments. |
 | Demonstration target | Streamlit Community Cloud URL selected; on December 2 the app loaded after a wake-up delay but warned that validation comparison/threshold reports were unavailable and showed the baseline checkpoint. A public validation upload did not expose a path to continue to inference. |
 | Longitudinal extension | Deferred; it requires post-treatment data and separate validation. |
-| Team and handoff | Three members are listed in project materials. The group number and instructor-approved model-archive transfer location are still needed. |
-| Submission materials | Report, PDF, presentation, and 64-entry portable ZIP refreshed on December 2; the ZIP has not been uploaded to GCR. |
+| Team and handoff | Group 8; Fizza Fatima (24i-3077), Irtaza Abid (24i-3085), and Hamza Ahmad (24i-3104). Transfer model weights only through instructor-approved storage. |
+| Submission materials | Group 8 report, PDF, presentation, and portable ZIP refreshed on December 4; the ZIP has not been uploaded to GCR. |
 
 ### Remaining release gates
 
 1. Deploy the validation-selected checkpoint and reports, resolve the hosted
    upload workflow, and verify an end-to-end inference and export.
-2. Add the actual group number, confirm authorized GCR access, and upload the
-   required ZIP. Transfer model weights only through instructor-approved
-   storage.
+2. Upload the prepared Group 8 ZIP to GCR. Confirm that all required deliverables
+   are present and that the uploaded file is readable before submission.
 
 External-cohort validation, uncertainty/OOD safeguards, clinical governance,
 DICOM/ADC support, multi-region labels, spatially registered anatomy overlays,

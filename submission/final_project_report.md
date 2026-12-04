@@ -1,12 +1,12 @@
 # NeuroMap AI: Multimodal Brain MRI Segmentation and Volumetric Analysis
 
 **Final project report**  
-**Prepared:** November 25, 2026 · **Updated:** December 2, 2026
+**Prepared:** November 25, 2026 · **Updated:** December 4, 2026
 Course: AI2002 Artificial Intelligence, Semester Project - Fall 2026  
 Selected path: **Path A - Software-Based**  
 Project stage: Stage A research prototype  
 Final submission deadline: December 6, 2026  
-Group number: **[Complete before submission]**  
+Group number: **8**
 Group members: **Fizza Fatima (24i-3077); Irtaza Abid (24i-3085); Hamza Ahmad (24i-3104)**
 
 > **Safety statement:** NeuroMap is a research prototype. It is not a medical
@@ -260,14 +260,14 @@ used for the final model comparison.
    tumor-burden determination.
 4. **No uncertainty estimates.** The reported point metrics do not describe
    all sources of model or annotation uncertainty.
-5. **Deployment.** The Streamlit Community Cloud URL loaded after its
-   December 2, 2026 wake-up delay. It warned that validation comparison and
-   threshold reports were unavailable and showed `baseline_deduplicated.pt`
-   rather than the validation-selected augmented checkpoint. A public
-   validation scan upload showed a modality-confirmation prompt without a
-   visible control to continue, so hosted inference is not verified. Security
-   review, workflow validation, and clinical governance are also outside this
-   research prototype.
+5. **Deployment.** The Streamlit Community Cloud URL woke and loaded on
+   December 4, 2026, but validation comparison/threshold reports were
+   unavailable and the app selected `baseline_deduplicated.pt`. Uploading
+   public validation case BRATS_029 and confirming the channel order showed
+   the expected volume geometry, then reported that the checkpoint was
+   missing and kept **Run segmentation** disabled. Hosted inference is not
+   verified. Security review, workflow validation, and clinical governance
+   are also outside this research prototype.
 6. **Submission.** Path A requires a working Streamlit deployment. Restore the
    required artifacts and complete an end-to-end inference check. The group
    must also submit one ZIP containing the required deliverables on GCR;
@@ -278,7 +278,8 @@ used for the final model comparison.
 The repository contains training, inference, evaluation, threshold-selection,
 and test code. The local validated environment used Python 3.11,
 PyTorch 2.11.0+cu128, MONAI 1.6.1, and Streamlit 1.67.0. The source and
-test suite are available in the merged GitHub repository. Dataset files,
+test suite are available in the GitHub repository's
+`docs/final-submission-materials` branch. Dataset files,
 checkpoints, split manifests, and generated patient-level JSON reports are
 excluded from source control.
 
@@ -290,14 +291,14 @@ official MSD source; regenerate the split on the receiving computer using the
 command in `artifact_access.md`, because the training manifest contains
 machine-specific absolute paths.
 
-The deployed Streamlit app loaded after its wake-up delay, but the live
-sidebar reported missing validation comparison/threshold reports and showed
-the baseline checkpoint instead of the selected augmented model. Uploading a
-public validation scan displayed a modality-confirmation prompt without a
-visible control to proceed. No hosted inference was verified. Deploy the
-selected checkpoint and reports, resolve the upload workflow, and verify
-inference before relying on cloud deployment. The required GCR submission
-remains outstanding.
+The deployed Streamlit app loaded after its wake-up delay, but the December 4
+check found missing validation comparison/threshold reports and the baseline
+checkpoint instead of the selected augmented model. Uploading public
+validation case BRATS_029 and confirming its channel order displayed the
+correct volume shape/spacing, but the deployed checkpoint was missing and
+**Run segmentation** remained disabled. No hosted inference was verified.
+Deploy the selected checkpoint and reports, then verify inference before
+relying on cloud deployment. The required GCR submission remains outstanding.
 
 ## 9. Conclusion
 
