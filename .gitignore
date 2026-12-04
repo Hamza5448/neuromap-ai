@@ -3,8 +3,15 @@ data/*
 !data/.gitkeep
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/checkpoints/
+!artifacts/checkpoints/*.pt
+!artifacts/checkpoints/*_history.csv
+!artifacts/splits/
+!artifacts/splits/task01_brain_tumour_deduplicated.json
 reports/*
 !reports/.gitkeep
+!reports/*.json
+!reports/*.md
 
 # Python cache and local environments
 __pycache__/
@@ -20,3 +27,4 @@ env/
 *.ckpt
 *.nii
 *.nii.gz
+!artifacts/checkpoints/*.pt

@@ -76,6 +76,7 @@ def predict_volume(
     threshold: float,
     batch_size: int,
     device: torch.device,
+    modalities: tuple[str, ...] | None = None,
 ) -> np.ndarray:
     """Predict and restore a binary mask on the input volume's native voxel grid."""
     if image.ndim != 4 or image.shape[-1] != 4:

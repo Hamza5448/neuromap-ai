@@ -194,6 +194,12 @@ $env:NEUROMAP_CONFIG = "configs/task_a_multimodal.yaml"
 .\.venv\Scripts\streamlit.exe run app.py
 ```
 
+The multipage Streamlit UI, demo manifest, selected 2D/3D checkpoints,
+training histories, threshold reports, and test reports are included in the
+Git repository so the same demo experience can be cloned and run on another
+Windows laptop. Do not upload the large `data/raw/Task01_BrainTumour` dataset
+to Git; provide or download it locally before using data-dependent demo pages.
+
 Run the focused automated tests with `.\.venv\Scripts\python.exe -m pytest -q`.
 
 ## GPU training in Google Colab

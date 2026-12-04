@@ -1,0 +1,65 @@
+{
+  "selection_split": "validation",
+  "selection_rule": "Highest mean patient Dice; ties use lower mean volume error.",
+  "selected_model": "augmented",
+  "selected_checkpoint": "artifacts\\checkpoints\\baseline_augmented.pt",
+  "selected_threshold": 0.75,
+  "models": [
+    {
+      "name": "augmented",
+      "threshold_report": "reports\\task_a_multimodal_augmented_thresholds.json",
+      "checkpoint": "artifacts\\checkpoints\\baseline_augmented.pt",
+      "threshold": 0.75,
+      "mean_metrics": {
+        "dice": 0.8861497791400457,
+        "iou": 0.8003420555579868,
+        "sensitivity": 0.8911930016586381,
+        "predicted_volume_ml": 107.4632361111111,
+        "reference_volume_ml": 107.70305555555555,
+        "volumetric_error_ml": 9.798708333333332
+      }
+    },
+    {
+      "name": "3d",
+      "threshold_report": "reports\\task_a_3d_thresholds.json",
+      "checkpoint": "artifacts\\checkpoints\\unet_3d_deduplicated.pt",
+      "threshold": 0.8,
+      "mean_metrics": {
+        "dice": 0.8762074694753775,
+        "iou": 0.789979931577779,
+        "sensitivity": 0.887601789667391,
+        "predicted_volume_ml": 106.71279166666666,
+        "reference_volume_ml": 107.70305555555555,
+        "volumetric_error_ml": 12.279208333333335
+      }
+    },
+    {
+      "name": "baseline",
+      "threshold_report": "reports\\task_a_multimodal_unaugmented_thresholds.json",
+      "checkpoint": "artifacts\\checkpoints\\baseline_deduplicated.pt",
+      "threshold": 0.65,
+      "mean_metrics": {
+        "dice": 0.8708610725888982,
+        "iou": 0.7765970966635238,
+        "sensitivity": 0.8737488743064966,
+        "predicted_volume_ml": 107.81659722222223,
+        "reference_volume_ml": 107.70305555555555,
+        "volumetric_error_ml": 9.513569444444443
+      }
+    },
+    {
+      "name": "flair",
+      "threshold_report": "reports\\task_a_flair_thresholds.json",
+      "checkpoint": "artifacts\\checkpoints\\flair_deduplicated.pt",
+      "threshold": 0.75,
+      "mean_metrics": {
+        "dice": 0.8324630058452875,
+        "iou": 0.7213571365702836,
+        "sensitivity": 0.8413960237062977,
+        "predicted_volume_ml": 108.20497222222222,
+        "reference_volume_ml": 107.70305555555555,
+        "volumetric_error_ml": 12.370638888888891
+      }
+    }
+  ]
+}

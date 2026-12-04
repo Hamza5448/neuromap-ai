@@ -1,0 +1,673 @@
+{
+  "checkpoint": "artifacts\\checkpoints\\flair_deduplicated.pt",
+  "manifest": "artifacts\\splits\\task01_brain_tumour_deduplicated.json",
+  "device": "cuda",
+  "threshold": 0.75,
+  "modalities": [
+    "flair"
+  ],
+  "model_input_size": [
+    256,
+    256
+  ],
+  "native_grid_resampling": "nearest",
+  "test_patient_count": 72,
+  "mean_metrics": {
+    "dice": 0.7857426822500637,
+    "iou": 0.6651854816207847,
+    "sensitivity": 0.7923400692720026,
+    "predicted_volume_ml": 94.72773611111111,
+    "reference_volume_ml": 96.08145833333333,
+    "volumetric_error_ml": 12.771444444444446
+  },
+  "cases": [
+    {
+      "patient_id": "BRATS_043",
+      "dice": 0.7630474080120178,
+      "iou": 0.6168768414848281,
+      "sensitivity": 0.6420598120751105,
+      "predicted_volume_ml": 27.835,
+      "reference_volume_ml": 40.761,
+      "volumetric_error_ml": 12.926000000000002
+    },
+    {
+      "patient_id": "BRATS_123",
+      "dice": 0.6497437890626454,
+      "iou": 0.4812003705664054,
+      "sensitivity": 0.5054212596783034,
+      "predicted_volume_ml": 79.961,
+      "reference_volume_ml": 143.878,
+      "volumetric_error_ml": 63.91699999999999
+    },
+    {
+      "patient_id": "BRATS_018",
+      "dice": 0.9061725163147812,
+      "iou": 0.8284418976763974,
+      "sensitivity": 0.8700145058669143,
+      "predicted_volume_ml": 128.141,
+      "reference_volume_ml": 139.254,
+      "volumetric_error_ml": 11.113
+    },
+    {
+      "patient_id": "BRATS_168",
+      "dice": 0.6570522065185178,
+      "iou": 0.48926116838478423,
+      "sensitivity": 0.6194195876796809,
+      "predicted_volume_ml": 35.82,
+      "reference_volume_ml": 40.454,
+      "volumetric_error_ml": 4.634
+    },
+    {
+      "patient_id": "BRATS_304",
+      "dice": 0.6736225553459075,
+      "iou": 0.5078664131849606,
+      "sensitivity": 0.7610021981964109,
+      "predicted_volume_ml": 56.148,
+      "reference_volume_ml": 44.582,
+      "volumetric_error_ml": 11.566000000000003
+    },
+    {
+      "patient_id": "BRATS_316",
+      "dice": 0.8328963364546849,
+      "iou": 0.7136438368504411,
+      "sensitivity": 0.9303414662789674,
+      "predicted_volume_ml": 84.057,
+      "reference_volume_ml": 68.118,
+      "volumetric_error_ml": 15.939000000000007
+    },
+    {
+      "patient_id": "BRATS_077",
+      "dice": 0.5679762433012651,
+      "iou": 0.39662487486285064,
+      "sensitivity": 0.45490582027927096,
+      "predicted_volume_ml": 22.015,
+      "reference_volume_ml": 36.579,
+      "volumetric_error_ml": 14.564
+    },
+    {
+      "patient_id": "BRATS_320",
+      "dice": 0.8516377543601427,
+      "iou": 0.7416107222208594,
+      "sensitivity": 0.8593163472078719,
+      "predicted_volume_ml": 183.875,
+      "reference_volume_ml": 180.618,
+      "volumetric_error_ml": 3.257000000000005
+    },
+    {
+      "patient_id": "BRATS_303",
+      "dice": 0.7950055839328953,
+      "iou": 0.659758728615239,
+      "sensitivity": 0.7115033807770482,
+      "predicted_volume_ml": 144.632,
+      "reference_volume_ml": 183.094,
+      "volumetric_error_ml": 38.46199999999999
+    },
+    {
+      "patient_id": "BRATS_209",
+      "dice": 0.850745056640488,
+      "iou": 0.7402579049637001,
+      "sensitivity": 0.8582136420729537,
+      "predicted_volume_ml": 74.53,
+      "reference_volume_ml": 73.244,
+      "volumetric_error_ml": 1.2860000000000014
+    },
+    {
+      "patient_id": "BRATS_332",
+      "dice": 0.847002536143729,
+      "iou": 0.7346091927304653,
+      "sensitivity": 0.8458648479861175,
+      "predicted_volume_ml": 100.608,
+      "reference_volume_ml": 100.879,
+      "volumetric_error_ml": 0.2710000000000008
+    },
+    {
+      "patient_id": "BRATS_032",
+      "dice": 0.8454596570143181,
+      "iou": 0.7322911340005059,
+      "sensitivity": 0.802888722768012,
+      "predicted_volume_ml": 202.104,
+      "reference_volume_ml": 224.736,
+      "volumetric_error_ml": 22.631999999999977
+    },
+    {
+      "patient_id": "BRATS_130",
+      "dice": 0.8376349956967177,
+      "iou": 0.7206299162445908,
+      "sensitivity": 0.8062027932163307,
+      "predicted_volume_ml": 51.923,
+      "reference_volume_ml": 56.136,
+      "volumetric_error_ml": 4.213000000000001
+    },
+    {
+      "patient_id": "BRATS_428",
+      "dice": 0.8393457455520494,
+      "iou": 0.7231660439234533,
+      "sensitivity": 0.7601616252948165,
+      "predicted_volume_ml": 57.426,
+      "reference_volume_ml": 70.781,
+      "volumetric_error_ml": 13.355000000000004
+    },
+    {
+      "patient_id": "BRATS_106",
+      "dice": 0.5291465046844163,
+      "iou": 0.35975473177284967,
+      "sensitivity": 0.505587471472367,
+      "predicted_volume_ml": 92.604,
+      "reference_volume_ml": 101.656,
+      "volumetric_error_ml": 9.052000000000007
+    },
+    {
+      "patient_id": "BRATS_297",
+      "dice": 0.7046659896184969,
+      "iou": 0.5440033103206777,
+      "sensitivity": 0.8380246250877854,
+      "predicted_volume_ml": 41.089,
+      "reference_volume_ml": 29.807,
+      "volumetric_error_ml": 11.282
+    },
+    {
+      "patient_id": "BRATS_268",
+      "dice": 0.8326749697927075,
+      "iou": 0.7133188685629758,
+      "sensitivity": 0.7993397389068441,
+      "predicted_volume_ml": 164.965,
+      "reference_volume_ml": 179.323,
+      "volumetric_error_ml": 14.358000000000004
+    },
+    {
+      "patient_id": "BRATS_405",
+      "dice": 0.8853030640254391,
+      "iou": 0.7942096505822306,
+      "sensitivity": 0.8874263297821244,
+      "predicted_volume_ml": 54.045,
+      "reference_volume_ml": 53.787,
+      "volumetric_error_ml": 0.25800000000000267
+    },
+    {
+      "patient_id": "BRATS_213",
+      "dice": 0.46265064825115215,
+      "iou": 0.30094047766361826,
+      "sensitivity": 0.3716512569725114,
+      "predicted_volume_ml": 39.694,
+      "reference_volume_ml": 65.435,
+      "volumetric_error_ml": 25.741
+    },
+    {
+      "patient_id": "BRATS_044",
+      "dice": 0.7894617184886942,
+      "iou": 0.6521575819172646,
+      "sensitivity": 0.7326614704858431,
+      "predicted_volume_ml": 34.489,
+      "reference_volume_ml": 40.286,
+      "volumetric_error_ml": 5.797000000000004
+    },
+    {
+      "patient_id": "BRATS_454",
+      "dice": 0.8056864352572675,
+      "iou": 0.6746020970052539,
+      "sensitivity": 0.8813639499357679,
+      "predicted_volume_ml": 60.266,
+      "reference_volume_ml": 50.735,
+      "volumetric_error_ml": 9.530999999999999
+    },
+    {
+      "patient_id": "BRATS_161",
+      "dice": 0.8090270203624461,
+      "iou": 0.6792992235715167,
+      "sensitivity": 0.7922854728003202,
+      "predicted_volume_ml": 103.211,
+      "reference_volume_ml": 107.667,
+      "volumetric_error_ml": 4.456000000000003
+    },
+    {
+      "patient_id": "BRATS_324",
+      "dice": 0.7294048750515668,
+      "iou": 0.5740655388404465,
+      "sensitivity": 0.7604620204385231,
+      "predicted_volume_ml": 108.417,
+      "reference_volume_ml": 99.909,
+      "volumetric_error_ml": 8.507999999999996
+    },
+    {
+      "patient_id": "BRATS_058",
+      "dice": 0.8022140625855991,
+      "iou": 0.6697474377744803,
+      "sensitivity": 0.7151501615728253,
+      "predicted_volume_ml": 112.179,
+      "reference_volume_ml": 143.279,
+      "volumetric_error_ml": 31.099999999999994
+    },
+    {
+      "patient_id": "BRATS_283",
+      "dice": 0.9250430592160075,
+      "iou": 0.8605396403518739,
+      "sensitivity": 0.941328549084509,
+      "predicted_volume_ml": 225.034,
+      "reference_volume_ml": 217.38,
+      "volumetric_error_ml": 7.653999999999996
+    },
+    {
+      "patient_id": "BRATS_024",
+      "dice": 0.8355077947630036,
+      "iou": 0.7174868075591471,
+      "sensitivity": 0.9067345597894524,
+      "predicted_volume_ml": 35.63,
+      "reference_volume_ml": 30.44,
+      "volumetric_error_ml": 5.190000000000001
+    },
+    {
+      "patient_id": "BRATS_427",
+      "dice": 0.8457027146891749,
+      "iou": 0.7326558984858454,
+      "sensitivity": 0.8528996339410272,
+      "predicted_volume_ml": 172.81,
+      "reference_volume_ml": 169.918,
+      "volumetric_error_ml": 2.891999999999996
+    },
+    {
+      "patient_id": "BRATS_273",
+      "dice": 0.8575855036083531,
+      "iou": 0.7506780650254917,
+      "sensitivity": 0.8680376354756881,
+      "predicted_volume_ml": 77.409,
+      "reference_volume_ml": 75.567,
+      "volumetric_error_ml": 1.842000000000013
+    },
+    {
+      "patient_id": "BRATS_016",
+      "dice": 0.9055317147727407,
+      "iou": 0.8273713610483588,
+      "sensitivity": 0.931002804370838,
+      "predicted_volume_ml": 87.382,
+      "reference_volume_ml": 82.728,
+      "volumetric_error_ml": 4.654000000000011
+    },
+    {
+      "patient_id": "BRATS_439",
+      "dice": 0.8497130516745105,
+      "iou": 0.7386965947161843,
+      "sensitivity": 0.7761986245380676,
+      "predicted_volume_ml": 75.875,
+      "reference_volume_ml": 91.751,
+      "volumetric_error_ml": 15.876000000000005
+    },
+    {
+      "patient_id": "BRATS_323",
+      "dice": 0.8565237119208254,
+      "iou": 0.7490524472174447,
+      "sensitivity": 0.8779388651889409,
+      "predicted_volume_ml": 65.472,
+      "reference_volume_ml": 62.354,
+      "volumetric_error_ml": 3.117999999999995
+    },
+    {
+      "patient_id": "BRATS_110",
+      "dice": 0.9162009215620468,
+      "iou": 0.8453604914321753,
+      "sensitivity": 0.8938839697787091,
+      "predicted_volume_ml": 83.478,
+      "reference_volume_ml": 87.753,
+      "volumetric_error_ml": 4.275000000000006
+    },
+    {
+      "patient_id": "BRATS_138",
+      "dice": 0.1247428682320736,
+      "iou": 0.06652040731847286,
+      "sensitivity": 0.2516639260823337,
+      "predicted_volume_ml": 38.759,
+      "reference_volume_ml": 12.771,
+      "volumetric_error_ml": 25.988
+    },
+    {
+      "patient_id": "BRATS_191",
+      "dice": 0.9346196410265917,
+      "iou": 0.877263817710309,
+      "sensitivity": 0.9367362511581764,
+      "predicted_volume_ml": 184.301,
+      "reference_volume_ml": 183.47,
+      "volumetric_error_ml": 0.8309999999999889
+    },
+    {
+      "patient_id": "BRATS_294",
+      "dice": 0.907419355939926,
+      "iou": 0.830528493135224,
+      "sensitivity": 0.9679609034165105,
+      "predicted_volume_ml": 155.622,
+      "reference_volume_ml": 137.301,
+      "volumetric_error_ml": 18.321000000000026
+    },
+    {
+      "patient_id": "BRATS_017",
+      "dice": 0.8461241363525424,
+      "iou": 0.7332887037587413,
+      "sensitivity": 0.8794667195320534,
+      "predicted_volume_ml": 108.836,
+      "reference_volume_ml": 100.885,
+      "volumetric_error_ml": 7.950999999999993
+    },
+    {
+      "patient_id": "BRATS_307",
+      "dice": 0.7396348679742409,
+      "iou": 0.5868417406830678,
+      "sensitivity": 0.8226979434168147,
+      "predicted_volume_ml": 56.747,
+      "reference_volume_ml": 46.339,
+      "volumetric_error_ml": 10.408000000000001
+    },
+    {
+      "patient_id": "BRATS_241",
+      "dice": 0.7751611013473637,
+      "iou": 0.6328678017983156,
+      "sensitivity": 0.7619797742622835,
+      "predicted_volume_ml": 130.004,
+      "reference_volume_ml": 134.581,
+      "volumetric_error_ml": 4.576999999999998
+    },
+    {
+      "patient_id": "BRATS_111",
+      "dice": 0.8880646758588744,
+      "iou": 0.7986657646161462,
+      "sensitivity": 0.9666956900303744,
+      "predicted_volume_ml": 113.558,
+      "reference_volume_ml": 96.474,
+      "volumetric_error_ml": 17.084000000000003
+    },
+    {
+      "patient_id": "BRATS_438",
+      "dice": 0.607927131712899,
+      "iou": 0.4367064006217813,
+      "sensitivity": 0.7067889908253175,
+      "predicted_volume_ml": 25.279,
+      "reference_volume_ml": 19.075,
+      "volumetric_error_ml": 6.204000000000001
+    },
+    {
+      "patient_id": "BRATS_196",
+      "dice": 0.8443041761032138,
+      "iou": 0.7305591650027609,
+      "sensitivity": 0.8274929550498783,
+      "predicted_volume_ml": 160.485,
+      "reference_volume_ml": 167.141,
+      "volumetric_error_ml": 6.6559999999999775
+    },
+    {
+      "patient_id": "BRATS_035",
+      "dice": 0.8209960651478548,
+      "iou": 0.6963471799191351,
+      "sensitivity": 0.769383152141393,
+      "predicted_volume_ml": 73.261,
+      "reference_volume_ml": 83.797,
+      "volumetric_error_ml": 10.536000000000001
+    },
+    {
+      "patient_id": "BRATS_292",
+      "dice": 0.8611811026350787,
+      "iou": 0.7562054902915115,
+      "sensitivity": 0.8318680656457221,
+      "predicted_volume_ml": 139.18,
+      "reference_volume_ml": 149.347,
+      "volumetric_error_ml": 10.167000000000002
+    },
+    {
+      "patient_id": "BRATS_321",
+      "dice": 0.6041061895037314,
+      "iou": 0.4327737432183036,
+      "sensitivity": 0.9898121474011239,
+      "predicted_volume_ml": 151.754,
+      "reference_volume_ml": 66.648,
+      "volumetric_error_ml": 85.106
+    },
+    {
+      "patient_id": "BRATS_036",
+      "dice": 0.9139032883956587,
+      "iou": 0.841456638834377,
+      "sensitivity": 0.8868294349197366,
+      "predicted_volume_ml": 115.671,
+      "reference_volume_ml": 122.956,
+      "volumetric_error_ml": 7.284999999999997
+    },
+    {
+      "patient_id": "BRATS_340",
+      "dice": 0.5864160191086832,
+      "iou": 0.41484342425762805,
+      "sensitivity": 0.5201695008528644,
+      "predicted_volume_ml": 28.131,
+      "reference_volume_ml": 36.342,
+      "volumetric_error_ml": 8.210999999999999
+    },
+    {
+      "patient_id": "BRATS_183",
+      "dice": 0.5234485815601677,
+      "iou": 0.35450752003831937,
+      "sensitivity": 0.709377064936199,
+      "predicted_volume_ml": 28.473,
+      "reference_volume_ml": 16.647,
+      "volumetric_error_ml": 11.826
+    },
+    {
+      "patient_id": "BRATS_050",
+      "dice": 0.8727042783980937,
+      "iou": 0.774157358778907,
+      "sensitivity": 0.8236706104566196,
+      "predicted_volume_ml": 67.671,
+      "reference_volume_ml": 76.238,
+      "volumetric_error_ml": 8.566999999999993
+    },
+    {
+      "patient_id": "BRATS_007",
+      "dice": 0.7783252880005372,
+      "iou": 0.6370969950967436,
+      "sensitivity": 0.7615126463123907,
+      "predicted_volume_ml": 58.446,
+      "reference_volume_ml": 61.085,
+      "volumetric_error_ml": 2.639000000000003
+    },
+    {
+      "patient_id": "BRATS_103",
+      "dice": 0.8025100290750675,
+      "iou": 0.6701601253956347,
+      "sensitivity": 0.7311471012305122,
+      "predicted_volume_ml": 73.557,
+      "reference_volume_ml": 89.469,
+      "volumetric_error_ml": 15.911999999999992
+    },
+    {
+      "patient_id": "BRATS_176",
+      "dice": 0.6119360248698769,
+      "iou": 0.4408557788645955,
+      "sensitivity": 0.7166810386119414,
+      "predicted_volume_ml": 14.01,
+      "reference_volume_ml": 10.437,
+      "volumetric_error_ml": 3.5730000000000004
+    },
+    {
+      "patient_id": "BRATS_140",
+      "dice": 0.7950828818329223,
+      "iou": 0.6598652055357997,
+      "sensitivity": 0.7539842569676289,
+      "predicted_volume_ml": 152.521,
+      "reference_volume_ml": 170.107,
+      "volumetric_error_ml": 17.586000000000013
+    },
+    {
+      "patient_id": "BRATS_466",
+      "dice": 0.7280357095125417,
+      "iou": 0.57237118601304,
+      "sensitivity": 0.8131717219961707,
+      "predicted_volume_ml": 20.665,
+      "reference_volume_ml": 16.748,
+      "volumetric_error_ml": 3.916999999999998
+    },
+    {
+      "patient_id": "BRATS_042",
+      "dice": 0.7510936768526723,
+      "iou": 0.6014011322801744,
+      "sensitivity": 0.7142330836298925,
+      "predicted_volume_ml": 29.375,
+      "reference_volume_ml": 32.572,
+      "volumetric_error_ml": 3.1970000000000027
+    },
+    {
+      "patient_id": "BRATS_373",
+      "dice": 0.47676697797735684,
+      "iou": 0.31299674513639164,
+      "sensitivity": 0.5676046671234487,
+      "predicted_volume_ml": 10.061,
+      "reference_volume_ml": 7.285,
+      "volumetric_error_ml": 2.776
+    },
+    {
+      "patient_id": "BRATS_023",
+      "dice": 0.8285898261428929,
+      "iou": 0.7073438874229613,
+      "sensitivity": 0.9534528210646336,
+      "predicted_volume_ml": 83.428,
+      "reference_volume_ml": 64.107,
+      "volumetric_error_ml": 19.320999999999998
+    },
+    {
+      "patient_id": "BRATS_277",
+      "dice": 0.9176992507931337,
+      "iou": 0.8479151949822116,
+      "sensitivity": 0.8959857745319956,
+      "predicted_volume_ml": 200.374,
+      "reference_volume_ml": 210.327,
+      "volumetric_error_ml": 9.953000000000003
+    },
+    {
+      "patient_id": "BRATS_164",
+      "dice": 0.8800075972298688,
+      "iou": 0.7857263987267268,
+      "sensitivity": 0.8184943606467158,
+      "predicted_volume_ml": 63.302,
+      "reference_volume_ml": 73.59,
+      "volumetric_error_ml": 10.288000000000004
+    },
+    {
+      "patient_id": "BRATS_327",
+      "dice": 0.8821879382888856,
+      "iou": 0.7892095357590415,
+      "sensitivity": 0.9230693973388238,
+      "predicted_volume_ml": 134.024,
+      "reference_volume_ml": 122.656,
+      "volumetric_error_ml": 11.367999999999995
+    },
+    {
+      "patient_id": "BRATS_310",
+      "dice": 0.847290237215047,
+      "iou": 0.7350421281832378,
+      "sensitivity": 0.9767196848783325,
+      "predicted_volume_ml": 166.047,
+      "reference_volume_ml": 127.189,
+      "volumetric_error_ml": 38.858000000000004
+    },
+    {
+      "patient_id": "BRATS_114",
+      "dice": 0.8801111408579495,
+      "iou": 0.7858915049232696,
+      "sensitivity": 0.8375843547719546,
+      "predicted_volume_ml": 65.593,
+      "reference_volume_ml": 72.61,
+      "volumetric_error_ml": 7.016999999999996
+    },
+    {
+      "patient_id": "BRATS_238",
+      "dice": 0.7448372797057129,
+      "iou": 0.5934188991297298,
+      "sensitivity": 0.8438782385001262,
+      "predicted_volume_ml": 20.669,
+      "reference_volume_ml": 16.327,
+      "volumetric_error_ml": 4.341999999999999
+    },
+    {
+      "patient_id": "BRATS_403",
+      "dice": 0.8341804513566252,
+      "iou": 0.7155313636036839,
+      "sensitivity": 0.748378773192025,
+      "predicted_volume_ml": 116.358,
+      "reference_volume_ml": 146.494,
+      "volumetric_error_ml": 30.135999999999996
+    },
+    {
+      "patient_id": "BRATS_444",
+      "dice": 0.6347599670862817,
+      "iou": 0.46494385733149524,
+      "sensitivity": 0.5322885553328043,
+      "predicted_volume_ml": 35.819,
+      "reference_volume_ml": 52.898,
+      "volumetric_error_ml": 17.079
+    },
+    {
+      "patient_id": "BRATS_015",
+      "dice": 0.8865091555889064,
+      "iou": 0.7961530712520283,
+      "sensitivity": 0.974523382924276,
+      "predicted_volume_ml": 238.145,
+      "reference_volume_ml": 198.692,
+      "volumetric_error_ml": 39.453
+    },
+    {
+      "patient_id": "BRATS_142",
+      "dice": 0.918122839418449,
+      "iou": 0.8486387113717442,
+      "sensitivity": 0.8750413720474876,
+      "predicted_volume_ml": 150.58,
+      "reference_volume_ml": 166.175,
+      "volumetric_error_ml": 15.594999999999999
+    },
+    {
+      "patient_id": "BRATS_195",
+      "dice": 0.8674912472546765,
+      "iou": 0.7659907662097835,
+      "sensitivity": 0.8563562473919287,
+      "predicted_volume_ml": 107.408,
+      "reference_volume_ml": 110.238,
+      "volumetric_error_ml": 2.8299999999999983
+    },
+    {
+      "patient_id": "BRATS_037",
+      "dice": 0.86427880185662,
+      "iou": 0.7609955711573402,
+      "sensitivity": 0.8705900207802107,
+      "predicted_volume_ml": 86.909,
+      "reference_volume_ml": 85.658,
+      "volumetric_error_ml": 1.2510000000000048
+    },
+    {
+      "patient_id": "BRATS_098",
+      "dice": 0.9154443241158641,
+      "iou": 0.8440731485449918,
+      "sensitivity": 0.9018679059789859,
+      "predicted_volume_ml": 86.857,
+      "reference_volume_ml": 89.512,
+      "volumetric_error_ml": 2.655000000000001
+    },
+    {
+      "patient_id": "BRATS_456",
+      "dice": 0.8950227636673905,
+      "iou": 0.8099920380603927,
+      "sensitivity": 0.9260938389857835,
+      "predicted_volume_ml": 238.482,
+      "reference_volume_ml": 222.999,
+      "volumetric_error_ml": 15.483000000000004
+    },
+    {
+      "patient_id": "BRATS_468",
+      "dice": 0.8471993249820959,
+      "iou": 0.7349052991914133,
+      "sensitivity": 0.8080327848554758,
+      "predicted_volume_ml": 73.301,
+      "reference_volume_ml": 80.769,
+      "volumetric_error_ml": 7.4680000000000035
+    },
+    {
+      "patient_id": "BRATS_137",
+      "dice": 0.8758507643516061,
+      "iou": 0.7791232129837525,
+      "sensitivity": 0.835906679363295,
+      "predicted_volume_ml": 133.61,
+      "reference_volume_ml": 147.02,
+      "volumetric_error_ml": 13.409999999999997
+    }
+  ]
+}
