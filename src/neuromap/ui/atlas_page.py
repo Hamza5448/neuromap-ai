@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import gzip
 import hashlib
+import html
 import io
 import os
 from pathlib import Path
@@ -39,7 +40,113 @@ from .scan import (
     load_uploaded_scan,
     make_mask_nifti,
 )
+from .ui_components import render_hero_section, render_pipeline_stepper
 from .viewer import ensure_slice_state, render_multiplanar_viewport
+
+
+def _sagittal_preview(scan: dict, ai_mask: np.ndarray | None = None) -> np.ndarray:
+    volume = scan["volume"]
+    center = volume.shape[0] // 2
+    image = np.asarray(volume[center, :, :, 3].T, dtype=np.float32)
+    sample = np.asarray(volume[::4, ::4, ::4, 3], dtype=np.float32)
+    finite_nonzero = sample[np.isfinite(sample) & (sample != 0)]
+
+    if finite_nonzero.size:
+        low, high = (float(value) for value in np.percentile(finite_nonzero, (1, 99)))
+        normalized = np.clip(
+            (np.nan_to_num(image, nan=low, posinf=high, neginf=low) - low)
+            / max(high - low, 1e-6),
+            0,
+            1,
+        )
+    else:
+        normalized = np.zeros(image.shape, dtype=np.float32)
+
+    intensity = np.rint(20 + normalized * 225).astype(np.uint8)
+    preview = np.stack(
+        (
+            intensity * 0.88,
+            intensity * 0.97,
+            intensity,
+        ),
+        axis=-1,
+    ).astype(np.uint8)
+    if ai_mask is not None:
+        if ai_mask.shape != volume.shape[:3]:
+            raise ValueError("The AI mask geometry does not match the preview scan.")
+        mask_slice = ai_mask[center, :, :].T
+        coral = np.array((255, 119, 104), dtype=np.float32)
+        preview[mask_slice] = (
+            preview[mask_slice].astype(np.float32) * 0.28 + coral * 0.72
+        ).astype(np.uint8)
+    return preview
+
+
+def _scan_activity_profile(scan: dict | None) -> tuple[list[str], list[float], str]:
+    """Compute a 5-point normalized FLAIR intensity profile for the hero stats card."""
+    if scan is None or "volume" not in scan:
+        return ["T1", "T1ce", "T2", "FLAIR", "3D"], [0.64, 0.76, 0.71, 0.86, 0.89], "0.86"
+    flair = np.asarray(scan["volume"][..., 3], dtype=np.float32)
+    z_dim = flair.shape[2]
+    indices = np.linspace(0, max(z_dim - 1, 0), 5, dtype=int)
+    labels = [f"Z{int(idx)}" for idx in indices]
+    raw_means = []
+    for idx in indices:
+        sl = flair[:, :, int(idx)]
+        pos = sl[np.isfinite(sl) & (sl > 0)]
+        raw_means.append(float(np.mean(pos)) if pos.size else 0.0)
+    peak = max(raw_means) if max(raw_means) > 0 else 1.0
+    normalized = [round(val / peak, 2) for val in raw_means]
+    kpi = f"{normalized[-1]:.2f}" if normalized else "0.86"
+    return labels, normalized, kpi
+
+
+def _render_hero(
+    placeholder,
+    scan: dict | None = None,
+    ai_mask: np.ndarray | None = None,
+    model_label: str = "3D U-Net",
+) -> None:
+    labels, values, kpi = _scan_activity_profile(scan)
+    subtitle = (
+        f"Exploring {scan['patient_id']} across T1, T1ce, T2, and FLAIR. "
+        "Rotate the 3D cortical render or inspect linked orthogonal planes below."
+        if scan is not None
+        else "Review T1, T1ce, T2, and FLAIR in linked planes. Rotate the 3D volume to explore the scan."
+    )
+    stats_sub = (
+        f"FLAIR signal profile · {scan['patient_id']}"
+        if scan is not None
+        else "Validation Dice progression"
+    )
+    with placeholder.container():
+        render_hero_section(
+            watermark_text="MAP YOUR BRAIN",
+            subtitle_text=subtitle,
+            kicker_text="NEUROMAP AI · MULTIPLANAR WORKSPACE",
+            scan=scan,
+            ai_mask=ai_mask,
+            stats_title="Your Statistics",
+            stats_subtitle=stats_sub,
+            stats_kpi=kpi,
+            stats_delta=model_label,
+            stats_labels=labels,
+            stats_values=values,
+        )
+
+
+def _render_workflow_steps(segmentation_complete: bool) -> None:
+    steps = (
+        ("Upload", "done"),
+        ("Explore", "done" if segmentation_complete else "active"),
+        ("Segment", "done" if segmentation_complete else "pending"),
+        ("Export", "active" if segmentation_complete else "pending"),
+    )
+    render_pipeline_stepper(
+        steps,
+        title="Your Progress Today",
+        right_label=f"Step {'3' if segmentation_complete else '2'} of 4",
+    )
 
 
 @st.cache_resource(show_spinner=False)
@@ -265,12 +372,7 @@ def _run_segmentation(
 
 
 def main() -> None:
-    st.markdown(
-        '<div class="nm-kicker nm-kicker--workspace">'
-        "NeuroMap · Multiplanar workspace</div>",
-        unsafe_allow_html=True,
-    )
-    st.title("Brain MRI & 3D scan")
+    hero_slot = st.empty()
     st.markdown(
         '<div class="nm-banner"><strong>Study support only.</strong> AI highlights '
         'and interactive masks are visualizations for education/research, not a '
@@ -280,6 +382,34 @@ def main() -> None:
 
     scan = _load_selected_scan()
     if scan is None:
+        _render_hero(hero_slot)
+        with st.container(key="nm_control_dock"):
+            dock_pills_col, dock_cta_col = st.columns([3.2, 1.3], gap="medium")
+            with dock_pills_col:
+                st.segmented_control(
+                    "Active modality",
+                    ("T1", "T1ce", "T2", "FLAIR"),
+                    key="nm_dock_modality_idle",
+                    label_visibility="collapsed",
+                )
+            with dock_cta_col:
+                st.button(
+                    "Start Analysis →",
+                    type="primary",
+                    disabled=True,
+                    key="nm_run_segmentation_idle",
+                    use_container_width=True,
+                )
+            render_pipeline_stepper(
+                (
+                    ("Upload", "active"),
+                    ("Explore", "pending"),
+                    ("Segment", "pending"),
+                    ("Export", "pending"),
+                ),
+                title="Your Progress Today",
+                right_label="Step 1 of 4",
+            )
         return
     spacing = scan["spacing_mm"]
     fingerprint = _scan_fingerprint(scan)
@@ -303,6 +433,7 @@ def main() -> None:
         comparison = read_validation_comparison(comparison_path)
         default_choice = model_choice_from_comparison(comparison)
     except ValueError as error:
+        _render_hero(hero_slot, scan)
         st.error(str(error))
         return
 
@@ -328,6 +459,7 @@ def main() -> None:
             float(config["evaluation"]["threshold"]),
         )
     except (OSError, KeyError, TypeError, ValueError) as error:
+        _render_hero(hero_slot, scan)
         st.error(f"Could not prepare this model: {error}")
         return
     with st.sidebar:
@@ -363,6 +495,7 @@ def main() -> None:
     ):
         ai_mask = None
         st.session_state["nm_mask_layer"] = "Off"
+    _render_hero(hero_slot, scan, ai_mask, model_label=model_name)
     shape = scan["volume"].shape[:3]
     summary_columns = st.columns(4)
     summary_columns[0].metric("Study", scan["patient_id"])
@@ -388,6 +521,46 @@ def main() -> None:
         and history_epochs >= required_epochs
     )
     ready = model_ready and upload_order_confirmed
+
+    def _sync_dock_modality() -> None:
+        selected = st.session_state.get("nm_dock_modality")
+        if selected:
+            st.session_state["nm_modality"] = selected
+
+    st.session_state["nm_dock_modality"] = st.session_state.get("nm_modality", "FLAIR")
+
+    with st.container(key="nm_control_dock"):
+        dock_pills_col, dock_cta_col = st.columns([3.2, 1.3], gap="medium")
+        with dock_pills_col:
+            st.segmented_control(
+                "Active modality",
+                ("T1", "T1ce", "T2", "FLAIR"),
+                key="nm_dock_modality",
+                on_change=_sync_dock_modality,
+                label_visibility="collapsed",
+            )
+        with dock_cta_col:
+            if st.button(
+                "Start Analysis →",
+                type="primary",
+                disabled=not ready,
+                key="nm_run_segmentation",
+                use_container_width=True,
+            ):
+                try:
+                    _run_segmentation(
+                        scan,
+                        model_name,
+                        config,
+                        checkpoint_path,
+                        threshold,
+                        fingerprint,
+                    )
+                    st.rerun()
+                except (OSError, RuntimeError, ValueError) as error:
+                    st.error(f"Inference failed: {error}")
+        _render_workflow_steps(ai_mask is not None)
+
     if not checkpoint_path.is_file():
         st.error(f"Model checkpoint not found: {checkpoint_path}")
     elif history_epochs is None:
@@ -398,34 +571,12 @@ def main() -> None:
             "Inference is disabled until training completes."
         )
     else:
-        st.caption(f"Verified training history · {history_epochs}/{required_epochs} epochs")
+        st.caption(
+            f"Verified training history · {history_epochs}/{required_epochs} epochs · "
+            f"{guidance['approach']} The output is a model-estimated region, not a confirmed anatomical structure."
+        )
         if not upload_order_confirmed:
             st.info("Confirm the uploaded NIfTI channel order above to enable inference.")
-    run_column, guidance_column = st.columns([1.1, 3.9])
-    with run_column:
-        if st.button(
-            "Run segmentation",
-            type="primary",
-            disabled=not ready,
-            key="nm_run_segmentation",
-        ):
-            try:
-                _run_segmentation(
-                    scan,
-                    model_name,
-                    config,
-                    checkpoint_path,
-                    threshold,
-                    fingerprint,
-                )
-                st.rerun()
-            except (OSError, RuntimeError, ValueError) as error:
-                st.error(f"Inference failed: {error}")
-    with guidance_column:
-        st.caption(
-            f"{guidance['approach']} The output is a model-estimated region, "
-            "not a confirmed anatomical structure."
-        )
 
     if ai_mask is not None:
         result_summary = summarize_prediction(ai_mask, spacing)

@@ -63,9 +63,9 @@ def _axial_figure(
     figure.update_layout(
         height=420,
         margin={"l": 4, "r": 4, "t": 4, "b": 4},
-        paper_bgcolor="#141F30",
-        plot_bgcolor="#090D14",
-        font={"color": "#E2E8F0", "size": 11},
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="#1E1E22",
+        font={"color": "#6E6D72", "size": 11},
         xaxis={"visible": False, "constrain": "domain"},
         yaxis={"visible": False, "scaleanchor": "x", "scaleratio": 1},
         showlegend=False,
