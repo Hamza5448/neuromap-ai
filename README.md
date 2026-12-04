@@ -321,28 +321,17 @@ updated against the AI2002 project statement and Software Category rubric.
 The presentation has 13 slides and includes both aggregate metrics and an
 individual validation overlay example.
 
-The team has provided a screenshot of the app running on Streamlit Community
-Cloud. The screenshot shows that validation-comparison and threshold reports
-are unavailable, so live inference still needs verification with those
-artifacts restored. The final one-ZIP upload to GCR remains outstanding. Add
-the actual group number before submission; the two members' names and roll
-numbers are included in the app header, report, and presentation. Info
-messages now use high-contrast text on the dark theme. The model archive is
-included in the submission package, not in Git; the public dataset must be
-downloaded separately.
+The public Streamlit Community Cloud app is
+<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. The Study & Recall
+page and MRI upload interface load. Cloud does not host the MRI dataset, so
+preloaded validation scans and scan comparison are unavailable there. Inference
+on a Cloud-uploaded scan has not been verified; local CUDA inference and
+exports have been tested. The app identifies the project as AI2002 Group 8.
 
-The portable submission bundle containing source code, report, presentation,
-evaluation evidence, and the model archive is
-`artifacts/NeuroMap_AI_Submission.zip`. The report still has a group-number
-placeholder because the number was not provided; fill it in before GCR upload
-if required by the instructor. The DOCX/PDF report and slide deck also predate
-the Cloud deployment screenshot and should be refreshed before GCR upload.
-The ZIP does not contain the dataset.
-
-The four trained checkpoints and their histories, configurations, and
-validation reports are bundled locally as
-`artifacts/submission_models_2026-11-25.zip`. This generated archive is ignored
-by Git. If GCR limits require separate transfer, share it through
-instructor-approved storage. The dataset is not included; download it from the
-official MSD source and regenerate the machine-specific split manifest as described in
-[`submission/artifact_access.md`](./submission/artifact_access.md).
+The corrected one-ZIP GCR package is
+`artifacts/NeuroMap_AI_Submission.zip`. It contains the source code, tests,
+reports, checkpoints, training histories, project report, and presentation.
+The raw dataset and machine-specific split manifest are excluded. The team
+reported that the earlier ZIP was turned in; upload this corrected ZIP to
+replace it. See [`submission/artifact_access.md`](./submission/artifact_access.md)
+for the dataset source and local setup instructions.

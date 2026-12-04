@@ -1,13 +1,13 @@
 # NeuroMap AI: Multimodal Brain MRI Segmentation and Volumetric Analysis
 
 **Final project report**  
-Prepared November 25, 2026  
+Prepared December 4, 2026  
 Course: AI2002 Artificial Intelligence, Semester Project - Fall 2026  
 Selected path: **Path A - Software-Based**  
 Project stage: Stage A research prototype  
 Final submission deadline: December 6, 2026  
-Group number: **[Complete before submission]**  
-Group members: **Fizza Fatima (24i-3077); Irtaza Abid (24i-3085)**
+Group number: **8**  
+Group members: **Fizza Fatima (24i-3077); Irtaza Abid (24i-3085); Hamza Ahmad (24i-3104)**
 
 > **Safety statement:** NeuroMap is a research prototype. It is not a medical
 > device and must not be used for diagnosis, treatment decisions, or
@@ -89,9 +89,10 @@ command to regenerate the deduplicated split and the expected counts.
 
 The project follows **Path A - Software-Based**: its core result is generated
 by trained neural networks and is presented through a Streamlit application.
-The application accepts a four-modality NIfTI study or a preloaded validation
-sample, validates its data, performs actual model inference, and returns a
-segmentation, visualization, measurement, and exports.
+The application accepts a four-modality NIfTI study, validates its data,
+performs model inference, and returns a segmentation, visualization,
+measurement, and exports. Local runs can also use preloaded validation
+samples when the dataset and a local split manifest are available.
 
 ![NeuroMap end-to-end system pipeline](./system_pipeline.png)
 
@@ -193,7 +194,8 @@ not available as preloaded demo samples.
 The Streamlit research interface supports:
 
 - Four-modality NIfTI upload with channel-order confirmation and input checks.
-- Preloaded validation studies, keeping the held-out test set reserved.
+- Preloaded validation studies in local runs when the dataset is available;
+  held-out test cases are not used as demos.
 - Selection of unaugmented 2D, augmented 2D, FLAIR-only 2D, or 3D inference.
 - Modality and axial-slice navigation, prediction/reference overlays, and
   physical-volume measurements.
@@ -205,9 +207,17 @@ Streamlit health endpoint returned HTTP 200. Both export files were downloaded
 to the local Downloads folder and checked: the mask is a binary NIfTI volume
 with shape 240 x 240 x 155 and 1 mm voxel spacing; the CSV contains the patient
 identifier, threshold, spacing, predicted/reference volumes, and evaluation
-metrics. The 40-test suite includes representative 2D and 3D inference,
+metrics. The 43-test suite includes representative 2D and 3D inference,
 checkpoint and split handling, corrupt NIfTI input, wrong channel count,
 reference-geometry mismatch, metric edge cases, and NIfTI export geometry.
+
+The public Streamlit Community Cloud app is available at
+<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. The Study & Recall
+page and MRI upload interface were checked on December 4, 2026. The Cloud
+instance does not host the large MRI dataset, so its preloaded validation demo
+and scan-comparison samples are unavailable. The upload workflow accepts a
+4D NIfTI (maximum 200 MB per file). Cloud inference on an uploaded study was
+not independently verified; local CUDA inference and exports were verified.
 
 The image below is one qualitative **validation** example from BRATS_029 using
 the 3D model at threshold 0.80. It is an individual validation case, not an
@@ -249,35 +259,35 @@ used for the final model comparison.
    tumor-burden determination.
 4. **No uncertainty estimates.** The reported point metrics do not describe
    all sources of model or annotation uncertainty.
-5. **Deployment.** The app is a local demonstration; public hosting,
-   security review, workflow validation, and clinical governance have not been
-   completed.
-6. **Deployment and submission.** The local Streamlit app is functional and
-   smoke-tested, but it has not been deployed to Streamlit Community Cloud.
-   The project statement makes Streamlit deployment mandatory for Path A.
-   The group must also submit one ZIP containing the required deliverables on
-   GCR; preparing this package does not itself constitute submission.
+5. **Deployment.** A public Streamlit Community Cloud demonstration is
+   available, but this is not clinical deployment. Security review, workflow
+   validation, and clinical governance have not been completed. The Cloud
+   instance does not include the MRI dataset, and uploaded-study inference was
+   not independently verified during this update.
+6. **Submission handoff.** The project team reported the original ZIP as
+   turned in on GCR. This updated package corrects the group details and
+   deployment status and should replace the earlier upload.
 
 ## 8. Reproducibility and handoff
 
 The repository contains training, inference, evaluation, threshold-selection,
-and test code. The local validated environment used Python 3.11,
+and test code, plus model checkpoints and evaluation reports for the demo. The
+raw MRI dataset is not included. The local validated environment used Python 3.11,
 PyTorch 2.11.0+cu128, MONAI 1.6.1, and Streamlit 1.67.0. The source and
-test suite are available in the merged GitHub repository. Dataset files,
-checkpoints, split manifests, and generated patient-level JSON reports are
-excluded from source control.
+test suite are available in the merged GitHub repository. The GCR ZIP excludes
+the raw dataset and machine-specific split manifest; download the dataset and
+regenerate the manifest on a new computer before using preloaded validation
+scans or reproducing evaluation.
 
-The four final checkpoints and their matching histories, configs, and
-validation reports are assembled locally in
-`artifacts/submission_models_2026-11-25.zip`. Share that archive with the
-evaluator through approved storage. The dataset must be downloaded from the
-official MSD source; regenerate the split on the receiving computer using the
-command in `artifact_access.md`, because the training manifest contains
-machine-specific absolute paths.
+The replacement GCR ZIP includes the source, tests, report, presentation,
+evaluation evidence, and model checkpoints with their training histories.
+Instructions for obtaining the official MSD dataset and regenerating the
+split are in `submission/artifact_access.md`.
 
-The preloaded study workflow is suitable for a local demonstration when the
-dataset, checkpoints, and local validation reports are restored. Streamlit
-Community Cloud deployment and GCR submission remain outstanding.
+The public Study & Recall page is live; MRI upload is available on the Cloud
+app, but preloaded studies require a local dataset and Cloud inference was not
+independently verified. The revised GCR ZIP is ready to replace the first
+upload.
 
 ## 9. Conclusion
 
@@ -286,10 +296,9 @@ NeuroMap implements and evaluates multimodal 2D, augmented 2D, FLAIR-only
 patient-separated split. Validation-only selection chose the augmented
 multimodal 2D model; its test Dice was 0.84895 on 72 held-out patients. The
 application provides an end-to-end local research workflow for study
-selection, segmentation review, measurement, and export. Core model and
-evaluation work is complete, but final Path A compliance is not yet complete:
-Streamlit Community Cloud deployment, group identification, and the required
-GCR ZIP submission remain outstanding.
+selection, segmentation review, measurement, and export, with a public
+Streamlit Community Cloud interface. The initial GCR ZIP was turned in; this
+corrected package updates the group identification and deployment status.
 
 ## References
 

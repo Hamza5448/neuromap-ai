@@ -37,29 +37,12 @@ cases are removed. With seed 42, the expected split sizes are 334 train, 72
 validation, and 72 test. Verify the generated counts before reproducing
 training or evaluation.
 
-## Trained model archive
+## Trained model checkpoints
 
-The local archive is:
-
-```text
-artifacts/submission_models_2026-11-25.zip
-```
-
-Size: 26,974,450 bytes. SHA-256:
-`8d2162153ecbc270eab5ca1fa6b882e3669b643295dd879fb1800467d4239b9e`.
-
-It contains the four final checkpoints, matching 50-epoch histories, model
-configuration files, and validation threshold/model-selection reports. The
-archive is intentionally excluded from GitHub and is included inside the
-prepared single GCR submission ZIP. After extracting the outer ZIP, extract
-this model archive at the project root. If GCR size or policy limits require
-separate transfer, use instructor-approved storage. Do not upload the dataset
-or the machine-specific split manifest.
-
-After extracting the archive at the project root, the default app checkpoint
-paths and history checks are available. The archive includes the validation
-reports needed for the app to select the augmented multimodal 2D model and its
-threshold of 0.75 by default.
+The GitHub repository and GCR submission ZIP include the trained checkpoints,
+their histories, configs, and evaluation reports under `artifacts/`. No
+separate model archive is needed. The GCR ZIP excludes only the large raw
+dataset and the split manifest containing machine-specific absolute paths.
 
 ## Runtime and demonstration
 
@@ -71,8 +54,10 @@ the dataset and checkpoint archive, then start the app:
 streamlit run app.py
 ```
 
-The team has provided a screenshot of the app running on Streamlit Community
-Cloud. The screenshot reports that validation-comparison and threshold reports
-are unavailable, so confirm those artifacts are restored and test live
-inference before submission. The app is a research prototype, not a clinical
-service.
+The public app is
+<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. Its Study & Recall
+page and MRI upload interface load. The Cloud instance does not include the
+dataset, so the preloaded validation studies and scan-comparison page have no
+demo scans. Cloud inference for an uploaded MRI was not verified; local CUDA
+inference and exports were tested. The app is a research prototype, not a
+clinical service.

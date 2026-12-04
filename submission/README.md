@@ -1,19 +1,18 @@
 # NeuroMap submission package
 
-Prepared November 25, 2026 against the supplied AI2002 Project Statement,
+Updated December 4, 2026 against the supplied AI2002 Project Statement,
 Software Category Evaluation Rubric, and Recommendations. The Recommendations
 document contains illustrative project examples; the Project Statement and
 Rubric define the mandatory deliverables and evaluation criteria.
 
-The report and presentation explicitly identify Path A (Software-Based).
-The report lists Fizza Fatima (24i-3077) and Irtaza Abid (24i-3085). Add the
-actual group number before submission. The team has since provided a screenshot
-of the app running on Streamlit Community Cloud. The screenshot shows missing
-validation-comparison and threshold reports, so live inference still needs
-verification after those artifacts are restored. The app header identifies
-both members; its information alerts use high-contrast text on the dark theme.
-The formatted report and slide deck were generated before the deployment
-screenshot; refresh their deployment-status wording before final GCR upload.
+The report and presentation identify Path A (Software-Based), Group 8, and
+Fizza Fatima (24i-3077), Irtaza Abid (24i-3085), and Hamza Ahmad (24i-3104).
+The public Streamlit Community Cloud app is
+<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. Its Study & Recall
+page and MRI upload interface were checked on December 4, 2026. Cloud does not
+host the MRI dataset, so preloaded validation scans and scan comparison are
+unavailable there; inference on a cloud-uploaded scan has not been verified.
+Local CUDA inference, exports, and the 43-test suite were verified.
 
 ## Deliverables
 
@@ -34,26 +33,23 @@ threshold selection, and one held-out evaluation per final model. Results are
 summarized in `../reports/error_analysis.md`; patient-level JSON outputs and
 the machine-specific split manifest are intentionally not included in Git.
 
-All four final checkpoints and their 50-epoch histories are present locally.
-They are assembled into `../artifacts/submission_models_2026-11-25.zip`,
-which is deliberately ignored by Git because model weights are large generated
-artifacts. Transfer that archive through instructor-approved storage rather
-than committing it. The dataset is also not included; it is available from the
-official Medical Segmentation Decathlon source described in
-`artifact_access.md`.
+The submission ZIP includes the source, tests, six model checkpoints and
+training histories, configurations, split-generation code, and evaluation
+reports. The raw MRI dataset and machine-specific split manifest are excluded.
+Obtain the dataset from the official Medical Segmentation Decathlon source and
+regenerate the manifest locally as described in `artifact_access.md`.
 
 The local Streamlit app was smoke-tested with augmented 2D and 3D inference.
 The NIfTI mask and CSV downloaded from the browser were verified in the local
 Downloads folder; the NIfTI dimensions, binary values, voxel spacing, and CSV
 fields were checked.
 
-The Project Statement requires one ZIP submission on GCR containing the source
+The Project Statement requires one ZIP submission on GCR containing source
 code, report, presentation, evaluation evidence, and other required files.
-The model archive is included in the prepared package; the large public
-dataset is not. Creating the package does not submit it to GCR.
-The portable bundle is at `artifacts/NeuroMap_AI_Submission.zip`. The report
-still has a group-number placeholder because the number was not supplied.
-This screenshot confirms the app loads, not end-to-end cloud inference. The
-formatted report and slide deck should be refreshed before GCR upload.
+The team reported the original ZIP as turned in. The corrected replacement is
+`artifacts/NeuroMap_AI_Submission.zip`; upload it to replace the earlier
+submission. The package does not include the public dataset. The deployment
+check confirmed the Cloud app and upload interface load, but did not verify
+model inference on an uploaded Cloud study.
 
 These are research-prototype results, not clinical evidence or medical advice.
