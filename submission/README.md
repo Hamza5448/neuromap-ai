@@ -8,11 +8,19 @@ Rubric define the mandatory deliverables and evaluation criteria.
 The report and presentation identify Path A (Software-Based), Group 8, and
 Fizza Fatima (24i-3077), Irtaza Abid (24i-3085), and Hamza Ahmad (24i-3104).
 The public Streamlit Community Cloud app is
-<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. Its Study & Recall
-page and MRI upload interface were checked on December 4, 2026. Cloud does not
-host the MRI dataset, so preloaded validation scans and scan comparison are
-unavailable there; inference on a cloud-uploaded scan has not been verified.
-Local CUDA inference, exports, and the 43-test suite were verified.
+<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. On December 4,
+2026, its page loaded and rendered in the browser. A public MSD sample
+(`BRATS_457.nii.gz`) was uploaded, its four-channel order confirmed, and
+segmentation completed on the hosted app, displaying a predicted volume of
+86.143 mL. The NIfTI mask and CSV summary were downloaded; the mask was
+verified as binary with shape 240 x 240 x 155 and 1 mm spacing, and the CSV
+fields were checked. Cloud does not host the full MRI dataset, so preloaded
+validation scans and scan-comparison samples are unavailable. The 43-test
+suite passed locally; local CUDA inference and exports were also verified.
+
+The report Markdown, PDF, and DOCX were prepared before the December 4 Cloud
+inference check and retain the deployment status known when they were written.
+This README and `../reports/task_a_status.md` record the later verification.
 
 ## Deliverables
 
@@ -46,10 +54,11 @@ fields were checked.
 
 The Project Statement requires one ZIP submission on GCR containing source
 code, report, presentation, evaluation evidence, and other required files.
-The team reported the original ZIP as turned in. The corrected replacement is
-`artifacts/NeuroMap_AI_Submission.zip`; upload it to replace the earlier
-submission. The package does not include the public dataset. The deployment
-check confirmed the Cloud app and upload interface load, but did not verify
-model inference on an uploaded Cloud study.
+The team previously reported submitting the original ZIP; the current GCR
+upload status cannot be verified from this repository. The corrected
+replacement is `artifacts/NeuroMap_AI_Submission.zip`; upload it to replace
+the earlier submission. The package does not include the public dataset.
+Cloud upload, segmentation, and both export controls were verified with the
+public MSD sample.
 
 These are research-prototype results, not clinical evidence or medical advice.

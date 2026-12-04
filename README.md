@@ -322,16 +322,23 @@ The presentation has 13 slides and includes both aggregate metrics and an
 individual validation overlay example.
 
 The public Streamlit Community Cloud app is
-<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. The Study & Recall
-page and MRI upload interface load. Cloud does not host the MRI dataset, so
-preloaded validation scans and scan comparison are unavailable there. Inference
-on a Cloud-uploaded scan has not been verified; local CUDA inference and
-exports have been tested. The app identifies the project as AI2002 Group 8.
+<https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. Its health
+endpoint returned HTTP 200, and the app loaded and rendered in the browser.
+On December 4, 2026, a public MSD sample
+(`BRATS_457.nii.gz`) was uploaded, channel order confirmed, and segmentation
+completed on the hosted app; the displayed predicted volume was 86.143 mL.
+Both Cloud exports were downloaded. The NIfTI mask was verified as binary,
+240 x 240 x 155 with 1 mm spacing, and the CSV summary was checked. The Cloud
+instance does not host the full MRI dataset, so preloaded validation scans and
+comparison samples remain unavailable. Local CUDA inference and exports were
+also tested. The app identifies the project as AI2002 Group 8.
 
 The corrected one-ZIP GCR package is
 `artifacts/NeuroMap_AI_Submission.zip`. It contains the source code, tests,
 reports, checkpoints, training histories, project report, and presentation.
 The raw dataset and machine-specific split manifest are excluded. The team
-reported that the earlier ZIP was turned in; upload this corrected ZIP to
-replace it. See [`submission/artifact_access.md`](./submission/artifact_access.md)
-for the dataset source and local setup instructions.
+previously reported submitting an earlier ZIP; the upload status of this
+replacement cannot be verified from the repository. Upload the corrected ZIP
+to GCR to replace it. See
+[`submission/artifact_access.md`](./submission/artifact_access.md) for the
+dataset source and local setup instructions.

@@ -265,7 +265,11 @@ def _run_segmentation(
 
 
 def main() -> None:
-    st.markdown('<div class="nm-kicker">NeuroMap · Multiplanar workspace</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="nm-kicker nm-kicker--workspace">'
+        "NeuroMap · Multiplanar workspace</div>",
+        unsafe_allow_html=True,
+    )
     st.title("Brain MRI & 3D scan")
     st.markdown(
         '<div class="nm-banner"><strong>Study support only.</strong> AI highlights '

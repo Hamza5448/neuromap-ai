@@ -5,23 +5,27 @@ from __future__ import annotations
 import streamlit as st
 
 
-def apply_theme(light_mode: bool = False) -> None:
+def apply_theme(light_mode: bool = True) -> None:
     if light_mode:
-        background = "#F3F7FA"
+        background = "#F2F8F7"
         panel = "#FFFFFF"
-        text = "#0F172A"
-        muted = "#334155"
-        border = "#C4D0DC"
-        accent = "#0E7490"
+        text = "#14323A"
+        muted = "#527078"
+        border = "#D5E4E2"
+        accent = "#087F75"
         accent_foreground = "#FFFFFF"
+        accent_soft = "#E5F4F1"
+        shadow = "0 8px 24px rgba(20, 50, 58, 0.045)"
     else:
-        background = "#090D14"
-        panel = "#141F30"
-        text = "#F8FAFC"
-        muted = "#CBD5E1"
-        border = "#3B4B62"
-        accent = "#67E8F9"
-        accent_foreground = "#090D14"
+        background = "#0B1C20"
+        panel = "#112A30"
+        text = "#EDF7F5"
+        muted = "#A9C3C6"
+        border = "#2D4A50"
+        accent = "#52D0B7"
+        accent_foreground = "#08241F"
+        accent_soft = "#193D3D"
+        shadow = "0 8px 24px rgba(0, 0, 0, 0.16)"
 
     st.markdown(
         f"""
@@ -34,10 +38,15 @@ def apply_theme(light_mode: bool = False) -> None:
           --nm-border: {border};
           --nm-accent: {accent};
           --nm-accent-foreground: {accent_foreground};
+          --nm-accent-soft: {accent_soft};
+          --nm-shadow: {shadow};
         }}
         .stApp, [data-testid="stAppViewContainer"] {{
           background: var(--nm-bg);
           color: var(--nm-text);
+          font-family: "Segoe UI", "Aptos", system-ui, sans-serif;
+          font-size: 15px;
+          letter-spacing: 0.005em;
         }}
         [data-testid="stHeader"] {{ background: var(--nm-bg); }}
         [data-testid="stSidebar"] {{
@@ -50,14 +59,44 @@ def apply_theme(light_mode: bool = False) -> None:
         [data-testid="stSidebarNavLink"] * {{
           color: var(--nm-text) !important;
         }}
+        [data-testid="stSidebarNavLink"][aria-current="page"] {{
+          background: var(--nm-accent-soft);
+          border-radius: 0.65rem;
+          font-weight: 700;
+        }}
+        [data-testid="stSidebarNavLink"][aria-current="page"] * {{
+          color: var(--nm-accent) !important;
+        }}
         [data-testid="stAppViewContainer"] .main .block-container {{
           max-width: 1680px;
-          padding: 1.1rem 1.35rem 2rem;
+          padding: 1.5rem 1.6rem 2.5rem;
         }}
-        h1, h2, h3, h4, p, label {{ color: var(--nm-text); }}
+        h1, h2, h3, h4, label {{ color: var(--nm-text); }}
+        .stApp h1 {{
+          font-size: clamp(1.8rem, 3vw, 2.35rem);
+          font-weight: 740;
+          letter-spacing: -0.035em;
+          line-height: 1.15;
+          margin: 0.15rem 0 0.65rem;
+        }}
+        .stApp h2 {{
+          font-size: 1.5rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          line-height: 1.25;
+          margin: 1.4rem 0 0.55rem;
+        }}
+        .stApp h3, .stApp h4 {{
+          font-weight: 680;
+          letter-spacing: -0.01em;
+          line-height: 1.35;
+        }}
+        .stApp p, .stApp li {{
+          color: var(--nm-text);
+          line-height: 1.65;
+        }}
         .stApp [data-testid="stMarkdownContainer"] p {{
-          font-size: 0.96rem;
-          line-height: 1.55;
+          font-size: 0.98rem;
         }}
         [data-testid="stWidgetLabel"],
         [data-testid="stWidgetLabel"] *,
@@ -92,6 +131,12 @@ def apply_theme(light_mode: bool = False) -> None:
           border-color: var(--nm-border) !important;
           color: var(--nm-text) !important;
         }}
+        [data-testid="stBaseButton-primary"] {{
+          background: var(--nm-accent) !important;
+          border-color: var(--nm-accent) !important;
+          color: var(--nm-accent-foreground) !important;
+          font-weight: 700;
+        }}
         [data-testid="stButtonGroup"] button {{
           background: var(--nm-panel);
           border-color: var(--nm-border);
@@ -100,7 +145,26 @@ def apply_theme(light_mode: bool = False) -> None:
         [data-testid="stButtonGroup"] button[aria-pressed="true"],
         [data-testid="stButtonGroup"] button[aria-checked="true"] {{
           background: var(--nm-accent) !important;
+          border-color: var(--nm-accent) !important;
           color: var(--nm-accent-foreground) !important;
+        }}
+        [data-testid="stCheckbox"] label:has(input[role="switch"]:checked) > div:first-of-type {{
+          background: var(--nm-accent) !important;
+        }}
+        [data-testid="stCheckbox"] label:has(input[role="switch"]:not(:checked)) > div:first-of-type {{
+          background: var(--nm-border) !important;
+        }}
+        [data-testid="stCheckbox"] label:has(input[role="switch"]) > div:first-of-type > div {{
+          background: #FFFFFF !important;
+        }}
+        [data-testid="stMultiSelectTagsContainer"] [data-tag] {{
+          background: var(--nm-accent-soft) !important;
+          border: 1px solid var(--nm-border) !important;
+          border-radius: 0.45rem;
+          color: var(--nm-text) !important;
+        }}
+        [data-testid="stMultiSelectTagsContainer"] [data-tag] button {{
+          color: var(--nm-accent) !important;
         }}
         [data-testid="stMarkdownContainer"] a {{
           color: var(--nm-accent);
@@ -115,52 +179,67 @@ def apply_theme(light_mode: bool = False) -> None:
         [data-testid="stMetric"], [data-testid="stExpander"],
         [data-testid="stVerticalBlockBorderWrapper"] {{
           border-color: var(--nm-border);
-          border-radius: 10px;
+          border-radius: 12px;
         }}
         [data-testid="stMetric"] {{
           background: var(--nm-panel);
-          padding: 0.65rem 0.8rem;
+          padding: 0.8rem 0.95rem;
+          box-shadow: var(--nm-shadow);
         }}
         [data-testid="stMetricValue"] {{ color: var(--nm-text); }}
         [data-testid="stMetricLabel"] {{ color: var(--nm-muted); }}
-        [data-testid="stAlert"] {{ border-radius: 8px; }}
+        [data-testid="stAlert"] {{
+          border-radius: 10px;
+          line-height: 1.55;
+        }}
         .nm-banner {{
           border: 1px solid var(--nm-border);
-          border-left: 3px solid var(--nm-accent);
-          background: var(--nm-panel);
+          border-left: 4px solid var(--nm-accent);
+          background: var(--nm-accent-soft);
           color: var(--nm-muted);
-          border-radius: 8px;
-          padding: 0.65rem 0.85rem;
-          margin: 0.25rem 0 0.9rem;
-          font-size: 0.88rem;
+          border-radius: 10px;
+          padding: 0.8rem 1rem;
+          margin: 0.35rem 0 1.1rem;
+          font-size: 0.92rem;
+          line-height: 1.6;
         }}
         .nm-kicker {{
           color: var(--nm-accent);
-          font-size: 0.72rem;
+          font-size: 0.74rem;
           font-weight: 700;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
-          margin-bottom: 0.25rem;
+          margin-bottom: 0.35rem;
+        }}
+        .nm-kicker--workspace {{
+          font-size: 0.82rem;
         }}
         .nm-panel-title {{
           color: var(--nm-text);
-          font-size: 0.92rem;
-          font-weight: 650;
-          padding: 0 0 0.35rem;
+          font-size: 0.96rem;
+          font-weight: 700;
+          padding: 0 0 0.45rem;
           border-bottom: 1px solid var(--nm-border);
-          margin-bottom: 0.45rem;
+          margin-bottom: 0.55rem;
         }}
         .nm-view-label {{
           color: var(--nm-muted);
-          font-size: 0.72rem;
+          font-size: 0.74rem;
+          font-weight: 650;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           margin: 0.15rem 0 0.35rem;
         }}
         .stButton > button, [data-testid="stDownloadButton"] > button {{
           border-color: var(--nm-border);
-          border-radius: 7px;
+          border-radius: 9px;
           font-weight: 600;
+          transition: border-color 120ms ease, box-shadow 120ms ease;
+        }}
+        .stButton > button:focus-visible,
+        [data-testid="stDownloadButton"] > button:focus-visible {{
+          outline: 3px solid var(--nm-accent);
+          outline-offset: 2px;
         }}
         </style>
         """,
@@ -170,7 +249,7 @@ def apply_theme(light_mode: bool = False) -> None:
 
 def initialize_workspace_state() -> None:
     defaults = {
-        "nm_light_mode": False,
+        "nm_light_mode": True,
         "nm_label_mode": "Full Labels",
         "nm_selected_structure": "frontal_lobe",
         "nm_revealed_structure": False,

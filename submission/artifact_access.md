@@ -56,8 +56,10 @@ streamlit run app.py
 
 The public app is
 <https://neuromap-ai-ykwthcitvmhafuyomhtqtx.streamlit.app/>. Its Study & Recall
-page and MRI upload interface load. The Cloud instance does not include the
-dataset, so the preloaded validation studies and scan-comparison page have no
-demo scans. Cloud inference for an uploaded MRI was not verified; local CUDA
-inference and exports were tested. The app is a research prototype, not a
-clinical service.
+page and MRI upload interface load. On December 4, 2026, the hosted app
+successfully processed the public `BRATS_457.nii.gz` sample after its channel
+order was confirmed. It displayed an 86.143 mL predicted volume; the NIfTI
+mask and CSV summary downloads were verified. The Cloud instance does not
+include the full dataset, so preloaded validation studies and scan-comparison
+samples are unavailable. Local CUDA inference and exports were also tested.
+The app is a research prototype, not a clinical service.

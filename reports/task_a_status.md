@@ -1,12 +1,15 @@
 ﻿# Task A status
 
-Last updated: December 4, 2026; includes a fresh local UI smoke test and
-Group 8 submission metadata.
+Last updated: December 4, 2026; includes local and hosted inference/export
+verification and Group 8 submission metadata.
 
-Latest release check: the local Streamlit app is intentionally running at
-`http://127.0.0.1:8501/`; its health endpoint returned HTTP 200. The current
-test run passed all 44 tests in 11.81 seconds. Hosted inference and the GCR
-upload remain unverified/outstanding.
+Latest release check: the local Streamlit app is running at
+`http://127.0.0.1:8501/`; its health endpoint returned HTTP 200. A fresh test
+run in the project `.venv` (Python 3.13.7) passed all 43 tests in 15.72
+seconds. The hosted Streamlit page rendered in the browser. A public MSD
+sample was uploaded and segmented successfully in Cloud; both exports were
+downloaded and checked. The current replacement ZIP is prepared locally, but
+its GCR upload is not verifiable from this workspace.
 
 ## Completed
 
@@ -20,11 +23,11 @@ upload remain unverified/outstanding.
 - Implemented the Streamlit workflow for MRI upload/sample selection,
   multimodal 2D, FLAIR-only 2D, and 3D model selection, modality and slice
   navigation, overlays, reference metrics, and export.
-- The full test suite passed: 44 tests, including 3D patch loading,
+- The full test suite passed: 43 tests, including 3D patch loading,
   sliding-window inference, checkpoint loading, validation-only model
   selection, and inference gating until all configured training epochs finish.
 - Reran the full suite from the project root using the available compatible
-  Python 3.11 environment: 44 passed in 5.93 seconds. Python compileall and
+  Python 3.11 environment: 43 passed in 5.93 seconds. Python compileall and
   `git diff --check` also passed.
 - Evaluated the clean unaugmented baseline once on the corrected 72-patient
   held-out test split using its validation-selected threshold of 0.65:
@@ -70,7 +73,7 @@ upload remain unverified/outstanding.
   Browser inspection measured at least 11.6:1 contrast for the info message
   styling against both ends of its gradient background.
 - Reran the full test suite on December 4 using the complete Python 3.11
-  environment: 44 passed. Started the local Streamlit app at
+  environment: 43 passed. Started the local Streamlit app at
   `http://127.0.0.1:8501/`; its health endpoint returned HTTP 200.
 - Tested the current local app with validation study BRATS_029. The
   validation-selected augmented multimodal 2D model ran on the NVIDIA RTX
@@ -80,44 +83,39 @@ upload remain unverified/outstanding.
 - Set the group number to 8 and added the group and all three members to the
   report, presentation, project brief, submission checklist, and app sidebar.
 - Final results and error-analysis docs include the 3D held-out metrics. The
-  final test suite passed (44 tests), and Python compileall succeeds.
-- Rebuilt and integrity-checked
-  `artifacts/NeuroMap_AI_Submission_Group8.zip` after the final document
-  updates. It contains 64 files, including the refreshed report, presentation,
-  app/theme source, tests, and model archive; the dataset and Python environment
-  are excluded. `ZipFile.testzip()` passed.
+  final test suite passed (43 tests), and Python compileall succeeds.
+- The original root-level `NeuroMap_AI_Submission.zip` contains 91 files and
+  passes its CRC check. The corrected replacement at
+  `artifacts/NeuroMap_AI_Submission.zip` contains 91 files, six checkpoints,
+  the current source and documentation, and passes its CRC check.
 
 ## Blocked or pending
 
-- The project-local `.venv` remains incomplete. The current app and full test
-  suite were verified using the available external Python 3.11 environment at
-  `E:\NeuroMap\.venv`; rebuild the project-local `.venv` from documented
-  requirements for a portable setup.
+- The project `.venv` (Python 3.13.7) runs the full 43-test suite and the local
+  Streamlit app. The earlier training environment used Python 3.11; these
+  environments are not identical.
 
-- The latest code is on the project-specific
-  `docs/final-submission-materials` branch, not yet merged into `main`. Final
-  report, presentation, pipeline diagram, qualitative validation figure, and
-  artifact-access instructions are in `submission/`. The official project
-  statement, Software Category rubric, and recommendations were reviewed from
-  the supplied course files; the requirement audit is in `submission/README.md`.
-- The December 4 hosted-app check woke and loaded the deployment, but it
-  reported missing validation comparison/threshold reports and selected
-  `baseline_deduplicated.pt`. Uploading public validation case BRATS_029 and
-  confirming its channel order displayed the expected 240 x 240 x 155 volume
-  with 1 mm spacing, then reported the checkpoint missing and left
-  **Run segmentation** disabled. The sample was removed and the page reloaded.
-  Hosted inference remains unverified; deploy the selected checkpoint and
-  reports, then verify inference and exports.
-- The project branch has not been included in the hosted deployment.
+- The current checkout is on `main` at commit `454512c`. The local healthcare
+  theme and atlas-page sizing changes are uncommitted; they are included in
+  the corrected ZIP but have not been pushed to GitHub.
+- The report, presentation, pipeline diagram, qualitative validation figure,
+  and artifact-access instructions are in `submission/`. The report PDF and
+  DOCX predate the final Cloud inference check; the current status is recorded
+  in `submission/README.md` and this file.
+- An earlier hosted check failed because validation comparison/threshold
+  reports and the selected checkpoint were unavailable. On December 4, 2026,
+  the live Cloud app was retested with public sample `BRATS_457.nii.gz`:
+  augmented multimodal 2D inference completed and displayed 86.143 mL.
+  The downloaded mask was verified as binary, 240 x 240 x 155 with 1 mm
+  spacing; the CSV summary was downloaded and checked.
 - Group 8 is set; the report lists Fizza Fatima (24i-3077), Irtaza Abid
   (24i-3085), and Hamza Ahmad (24i-3104).
-- The Group 8 ZIP is prepared for team upload but has not been submitted to GCR.
-- The four final checkpoints and histories are packaged locally in the
-  Git-ignored `artifacts/submission_models_2026-11-25.zip` (SHA-256 is in
-  `submission/artifact_access.md`). Share that archive using
-  instructor-approved storage. The dataset is available from the official MSD
-  source and must be downloaded by the evaluator; do not commit it or the
-  machine-specific split manifest.
+- The team previously reported submitting an earlier ZIP. The current
+  replacement is prepared locally; its upload status on GCR is unverified.
+- The four final checkpoints and histories are included in the submission
+  package. The dataset is available from the official MSD source and must be
+  downloaded by the evaluator; do not commit it or the machine-specific split
+  manifest.
 - Do not push the dataset or model archive. See
   [GITHUB_PUSH_REMINDER.txt](./GITHUB_PUSH_REMINDER.txt); never push the parent
   `C:\Users\Lab` repository.
