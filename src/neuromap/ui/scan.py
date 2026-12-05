@@ -27,9 +27,28 @@ def load_demo_cases(manifest_path: str) -> tuple[tuple[str, str, str], ...]:
 
 def available_demo_cases() -> tuple[tuple[str, str, str], ...]:
     manifest_path = Path("artifacts/splits/task01_brain_tumour_deduplicated.json")
-    if not manifest_path.is_file():
-        return ()
-    return load_demo_cases(str(manifest_path.resolve()))
+    if manifest_path.is_file():
+        cases = load_demo_cases(str(manifest_path.resolve()))
+        if cases:
+            return cases
+    bundled_dir = Path("assets/demo_scans")
+    bundled = (
+        (
+            "BRATS_029",
+            bundled_dir / "BRATS_029.nii.gz",
+            bundled_dir / "BRATS_029_mask.nii.gz",
+        ),
+        (
+            "BRATS_HEALTHY",
+            bundled_dir / "BRATS_HEALTHY.nii.gz",
+            bundled_dir / "BRATS_HEALTHY_mask.nii.gz",
+        ),
+    )
+    return tuple(
+        (patient_id, str(img_path), str(lbl_path))
+        for patient_id, img_path, lbl_path in bundled
+        if img_path.is_file() and lbl_path.is_file()
+    )
 
 
 def _validated_scan(

@@ -29,4 +29,5 @@ env/
 *.ckpt
 *.nii
 *.nii.gz
+!assets/demo_scans/*.nii.gz
 !artifacts/checkpoints/*.pt
