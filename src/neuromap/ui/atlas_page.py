@@ -262,6 +262,10 @@ def _csv_summary(
 
 
 def _load_selected_scan() -> dict | None:
+    cases = available_demo_cases()
+    if not st.session_state.get("nm_study_source_initialized"):
+        st.session_state["nm_study_source"] = "Validation demo" if cases else "Upload NIfTI"
+        st.session_state["nm_study_source_initialized"] = True
     source = st.segmented_control(
         "Study source",
         ("Validation demo", "Upload NIfTI"),
