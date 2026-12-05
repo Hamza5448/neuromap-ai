@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
+import nibabel as nib
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
-from .scan import available_demo_cases, load_demo_scan
+from .scan import available_demo_cases, load_demo_scan, load_uploaded_scan
 
 _SERIES = ("T1", "T1ce", "T2", "FLAIR")
 
@@ -149,8 +152,66 @@ def main() -> None:
         unsafe_allow_html=True,
     )
     cases = available_demo_cases()
+    default_source = "Validation demo" if len(cases) >= 2 else "Upload NIfTI"
+    if st.session_state.get("nm_compare_source") not in ("Validation demo", "Upload NIfTI"):
+        st.session_state["nm_compare_source"] = default_source
+
+    source = st.segmented_control(
+        "Comparison source",
+        ("Validation demo", "Upload NIfTI"),
+        key="nm_compare_source",
+    ) or default_source
+
+    if source == "Upload NIfTI":
+        left, right = st.columns(2, gap="medium")
+        with left:
+            file_a = st.file_uploader(
+                "Study A · 4D MRI NIfTI (.nii or .nii.gz)",
+                type=("nii", "gz"),
+                key="nm_compare_upload_a",
+            )
+            ref_a = st.file_uploader(
+                "Study A · Optional reference mask",
+                type=("nii", "gz"),
+                key="nm_compare_ref_a",
+            )
+        with right:
+            file_b = st.file_uploader(
+                "Study B · 4D MRI NIfTI (.nii or .nii.gz)",
+                type=("nii", "gz"),
+                key="nm_compare_upload_b",
+            )
+            ref_b = st.file_uploader(
+                "Study B · Optional reference mask",
+                type=("nii", "gz"),
+                key="nm_compare_ref_b",
+            )
+        if file_a is None or file_b is None:
+            st.info("Upload two four-sequence NIfTI scans (Study A and Study B) to compare them side by side.")
+            return
+        try:
+            with st.spinner("Reading and validating uploaded NIfTI studies..."):
+                scan_a = load_uploaded_scan(
+                    file_a.getvalue(),
+                    ref_a.getvalue() if ref_a else None,
+                    Path(file_a.name).name,
+                )
+                scan_b = load_uploaded_scan(
+                    file_b.getvalue(),
+                    ref_b.getvalue() if ref_b else None,
+                    Path(file_b.name).name,
+                )
+        except (OSError, ValueError, nib.filebasedimages.ImageFileError) as error:
+            st.error(f"Could not load uploaded comparison studies: {error}")
+            return
+        _comparison_view(scan_a, scan_b)
+        return
+
     if len(cases) < 2:
-        st.error("At least two local validation demo scans are needed for comparison.")
+        st.error(
+            "At least two local validation demo scans are needed for Validation demo mode. "
+            "Switch to 'Upload NIfTI' above to compare two uploaded scans."
+        )
         return
     ids = tuple(case[0] for case in cases)
     left, right = st.columns(2)
